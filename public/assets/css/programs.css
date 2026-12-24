@@ -1,0 +1,1064 @@
+﻿/* ==========================================================================
+   Exppress Car Wash — /programs Refinement Stylesheet
+   Uses theme default.css tokens, Bootstrap 5 grid (.container/.row/.col-*),
+   and shared .ecw-btn component. Only page-specific refinements live here.
+   ========================================================================== */
+
+.ecw-programs {
+    position: relative;
+    background-color: var(--ecw-surface, #ffffff);
+    color: var(--ecw-ink, #171717);
+    font-family: var(--ecw-font-body, "Poppins", sans-serif);
+    overflow-x: clip;
+}
+
+.ecw-programs h1,
+.ecw-programs h2,
+.ecw-programs h3 {
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-weight: 800;
+    color: var(--ecw-ink, #171717);
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.ecw-programs p {
+    margin: 0;
+    color: #555a64;
+    line-height: 1.65;
+}
+
+.ecw-programs img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ecw-programs a {
+    text-decoration: none;
+}
+
+/* Shared Section Rhythm & Typography */
+.ep-section {
+    position: relative;
+    padding: 76px 0;
+    overflow: hidden;
+}
+
+.ep-section--white { background-color: var(--ecw-surface, #ffffff); }
+.ep-section--soft {
+    background-color: #f9f8f3;
+    border-top: 1px solid #efede5;
+    border-bottom: 1px solid #efede5;
+}
+
+.ep-section h2,
+.ep-advisory-band h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+}
+
+.ep-eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ep-eyebrow-bar {
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: var(--ecw-yellow, #f0cb29);
+}
+
+.ep-eyebrow {
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7d6812;
+}
+
+.ep-eyebrow--light { color: var(--ecw-yellow, #f0cb29); }
+
+.ep-subcopy {
+    max-width: 390px;
+    font-size: 13.5px;
+    color: var(--ecw-text-muted, #606773);
+}
+
+.ecw-programs .ep-subcopy--light { color: rgba(255, 255, 255, 0.74); }
+
+/* ==========================================================================
+   Theme .ecw-btn Refinements & Compact Card Pills
+   ========================================================================== */
+.ecw-programs .ep-btn--yellow.ecw-btn.ecw-btn {
+    --ecw-btn-surface: #f0cb29;
+    --ecw-btn-label: #171717;
+    --ecw-btn-fill: #171717;
+    box-shadow: 0 8px 24px rgba(240, 203, 41, 0.36) !important;
+}
+
+.ecw-programs .ep-btn--yellow.ecw-btn.ecw-btn:hover,
+.ecw-programs .ep-btn--yellow.ecw-btn.ecw-btn:focus-visible {
+    color: #ffffff !important;
+    box-shadow: 0 12px 28px rgba(23, 23, 23, 0.28) !important;
+}
+
+.ecw-programs .ep-btn--ghost.ecw-btn.ecw-btn {
+    --ecw-btn-surface: rgba(255, 255, 255, 0.08);
+    --ecw-btn-label: #ffffff;
+    --ecw-btn-fill: #f0cb29;
+    border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.ecw-programs .ep-btn--ghost.ecw-btn.ecw-btn:hover,
+.ecw-programs .ep-btn--ghost.ecw-btn.ecw-btn:focus-visible {
+    color: #171717 !important;
+    border-color: #f0cb29 !important;
+}
+
+.ep-btn__icon {
+    position: relative;
+    z-index: 2;
+    color: var(--ecw-yellow, #f0cb29);
+    font-size: 13px;
+}
+
+.ecw-programs .ep-btn--ghost.ecw-btn.ecw-btn:hover .ep-btn__icon { color: #171717; }
+
+.ecw-programs .ep-btn--sm.ecw-btn.ecw-btn {
+    min-height: 42px !important;
+    padding: 10px 22px !important;
+    font-size: 11px !important;
+}
+
+.ep-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f8d83e 0%, #f0cb29 100%);
+    color: #171717 !important;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(240, 203, 41, 0.3);
+    transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ep-pill-cta:hover {
+    transform: translateY(-2px);
+    background: #171717;
+    color: #ffffff !important;
+    box-shadow: 0 10px 22px rgba(23, 23, 23, 0.22);
+}
+
+.ep-pill-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #171717 !important;
+    border: 1.5px solid #d7d2c6;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.ep-pill-outline:hover {
+    background-color: #171717;
+    border-color: #171717;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Decorative Brand Shapes (Rings, Ribbons, Orbs & Diagonal Accents)
+   ========================================================================== */
+.ep-shape-rings,
+.ep-shape-ribbon,
+.ep-shape-orb {
+    z-index: 2;
+}
+
+.ep-shape-rings {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        rgba(240, 203, 41, 0.26) 0%,
+        rgba(240, 203, 41, 0.14) 30%,
+        rgba(240, 203, 41, 0.06) 55%,
+        transparent 72%
+    );
+    box-shadow:
+        inset 0 0 0 28px rgba(240, 203, 41, 0.07),
+        inset 0 0 0 68px rgba(240, 203, 41, 0.05);
+}
+
+.ep-shape-rings--hero {
+    width: 560px;
+    height: 560px;
+    right: -120px;
+    top: 40px;
+}
+
+.ep-shape-rings--dark {
+    width: 480px;
+    height: 480px;
+    right: 6%;
+    top: -150px;
+    opacity: 0.65;
+}
+
+.ep-shape-rings--card {
+    width: 280px;
+    height: 280px;
+    right: -95px;
+    top: -95px;
+    opacity: 0.7;
+}
+
+.ep-shape-ribbon {
+    position: absolute;
+    pointer-events: none;
+    transform: skewX(-22deg);
+    border-radius: 14px;
+}
+
+.ep-shape-ribbon--hero {
+    width: 190px;
+    height: 360px;
+    left: -95px;
+    bottom: -140px;
+    background: linear-gradient(180deg, rgba(240, 203, 41, 0.22) 0%, rgba(240, 203, 41, 0.03) 100%);
+    border: 1px solid rgba(240, 203, 41, 0.24);
+}
+
+.ep-shape-ribbon--light-right {
+    width: 170px;
+    height: 320px;
+    right: -90px;
+    top: 50px;
+    background: linear-gradient(180deg, rgba(240, 203, 41, 0.14) 0%, rgba(240, 203, 41, 0.02) 100%);
+}
+
+.ep-shape-ribbon--light-left {
+    width: 180px;
+    height: 340px;
+    left: -95px;
+    bottom: 30px;
+    background: linear-gradient(180deg, rgba(240, 203, 41, 0.16) 0%, rgba(240, 203, 41, 0.03) 100%);
+}
+
+.ep-shape-orb {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -80px;
+    top: -110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240, 203, 41, 0.26) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.ep-dark-corner {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background-color: var(--ecw-yellow, #f0cb29);
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ep-dark-corner--tl { top: -72px; left: -72px; }
+.ep-dark-corner--br { right: -72px; bottom: -72px; }
+
+/* ==========================================================================
+   1. DARK HERO SECTION WITH STUDIO BACKGROUND IMAGE
+   ========================================================================== */
+.ep-hero {
+    position: relative;
+    padding: 158px 0 88px;
+    background-color: #101114;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+.ep-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.28;
+    transform: scale(1.03);
+    pointer-events: none;
+}
+
+.ep-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(108deg, rgba(14, 15, 18, 0.92) 0%, rgba(18, 20, 24, 0.8) 54%, rgba(14, 15, 18, 0.68) 100%);
+    pointer-events: none;
+}
+
+.ep-hero .container,
+.ep-section .container,
+.ep-advisory-band .container { z-index: 3; }
+
+.ep-hero__pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: var(--ecw-yellow, #f0cb29);
+    color: #171717;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.ep-hero h1 {
+    font-size: clamp(34px, 4.1vw, 52px);
+    line-height: 1.14;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.ep-highlight {
+    display: inline-block;
+    background-color: var(--ecw-yellow, #f0cb29);
+    color: #171717;
+    padding: 2px 14px 4px;
+    border-radius: 5px;
+    margin-left: 4px;
+    line-height: 1.08;
+}
+
+.ecw-programs .ep-hero__lead {
+    font-size: 15px;
+    line-height: 1.72;
+    max-width: 500px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+}
+
+.ep-hero-trust {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.ep-hero-trust i {
+    color: var(--ecw-yellow, #f0cb29);
+    margin-right: 6px;
+}
+
+.ep-hero-visual {
+    position: relative;
+    padding: 10px 18px 18px 24px;
+}
+
+.ep-hero-slant-frame {
+    position: relative;
+    height: 360px;
+    border-radius: 22px;
+    border: 4px solid var(--ecw-yellow, #f0cb29);
+    overflow: hidden;
+    transform: skewX(-10deg);
+    background-color: #111317;
+    box-shadow: 0 0 32px rgba(240, 203, 41, 0.3), 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+.ep-hero-slant-frame__inner {
+    width: 100%;
+    height: 100%;
+    transform: skewX(10deg) scale(1.18);
+}
+
+.ep-hero-slant-frame:hover img { transform: scale(1.04); }
+.ep-hero-slant-frame img { transition: transform 0.6s ease; }
+
+.ep-hero-badge {
+    position: absolute;
+    left: 6px;
+    bottom: 2px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: rgba(20, 21, 24, 0.92);
+    border: 1px solid rgba(240, 203, 41, 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.ep-hero-badge strong {
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ecw-yellow, #f0cb29);
+    line-height: 1;
+}
+
+.ep-hero-badge span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   2 & 3. CARDS, GAUGES & CHECKLISTS
+   ========================================================================== */
+.ep-card {
+    position: relative;
+    background-color: var(--ecw-surface, #ffffff);
+    border: 1px solid #eae7de;
+    border-radius: 18px;
+    padding: 26px 22px 24px;
+    box-shadow: 0 12px 30px rgba(20, 21, 24, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ep-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240, 203, 41, 0.78);
+    box-shadow: 0 18px 40px rgba(20, 21, 24, 0.1);
+}
+
+.ep-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #fff9dc;
+    border: 1px solid rgba(240, 203, 41, 0.48);
+    color: #9a7d0a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.ep-icon-box--dark {
+    background-color: rgba(240, 203, 41, 0.14);
+    border-color: rgba(240, 203, 41, 0.36);
+    color: var(--ecw-yellow, #f0cb29);
+}
+
+.ep-need-card h3 { font-size: 17px; margin-bottom: 10px; }
+.ep-need-card p { font-size: 13px; }
+
+.ep-program-card--featured {
+    border-color: var(--ecw-yellow, #f0cb29);
+    box-shadow: 0 16px 38px rgba(240, 203, 41, 0.18);
+}
+
+.ep-popular-tag {
+    position: absolute;
+    top: -11px;
+    right: 18px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background-color: #171717;
+    color: var(--ecw-yellow, #f0cb29);
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ep-program-card__head {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f0ede5;
+}
+
+.ep-program-card__brand {
+    display: block;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #767b84;
+}
+
+.ep-program-card__num {
+    display: block;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ecw-ink, #171717);
+}
+
+.ep-gauge { width: 74px; height: 42px; flex-shrink: 0; }
+.ep-gauge svg { width: 100%; height: 100%; display: block; }
+
+.ep-program-card__tier {
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.ep-program-card__duration {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #767b84;
+}
+
+.ep-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ep-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #555a64;
+}
+
+.ep-check-list i {
+    color: var(--ecw-yellow, #f0cb29);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.ep-check-list--light li { color: rgba(255, 255, 255, 0.85); font-size: 13px; }
+
+.ep-notice {
+    background-color: #fbf7e6;
+    border: 1px solid #efe4ba;
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ep-notice i { color: #b4900b; font-size: 15px; flex-shrink: 0; }
+.ep-notice p { font-size: 12.5px; color: #5c5543; }
+
+/* ==========================================================================
+   4. ADVISORY STRIP
+   ========================================================================== */
+.ep-advisory-band {
+    position: relative;
+    overflow: hidden;
+    background-color: #fbf8ee;
+    border-bottom: 1px solid #efe7ce;
+    padding: 56px 0;
+}
+
+.ep-advisory-item {
+    padding-left: 16px;
+    border-left: 2px solid rgba(240, 203, 41, 0.65);
+}
+
+.ep-advisory-item__num {
+    display: inline-block;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ecw-ink, #171717);
+    margin-bottom: 4px;
+}
+
+.ep-advisory-item h3 { font-size: 15px; margin-bottom: 6px; }
+.ep-advisory-item p { font-size: 12.5px; color: #645f51; }
+
+/* ==========================================================================
+   5. ALTERNATING SPLIT PROGRAM SHOWCASES
+   ========================================================================== */
+.ep-detail-card {
+    background-color: #f9f8f3;
+    border: 1px solid #eae7de;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(20, 21, 24, 0.06);
+    scroll-margin-top: 112px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ep-detail-card:hover {
+    border-color: rgba(240, 203, 41, 0.72);
+    box-shadow: 0 18px 42px rgba(20, 21, 24, 0.1);
+}
+
+.ep-detail-card__body {
+    position: relative;
+    padding: 40px 42px;
+    overflow: hidden;
+}
+
+.ep-detail-card__watermark {
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(23, 23, 23, 0.045);
+    pointer-events: none;
+    user-select: none;
+}
+
+.ep-detail-card__kicker {
+    display: inline-block;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #b48f0b;
+    margin-bottom: 8px;
+}
+
+.ep-detail-card__body h2 { font-size: clamp(26px, 2.8vw, 34px); margin-bottom: 12px; }
+.ecw-programs .ep-detail-card__lead { font-size: 14px; margin-bottom: 20px; max-width: 470px; }
+
+.ep-detail-chips {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.ep-detail-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ecw-ink, #171717);
+}
+
+.ep-detail-chips i { color: var(--ecw-yellow, #f0cb29); }
+
+.ep-detail-card__media {
+    position: relative;
+    min-height: 310px;
+    background-color: #141518;
+    overflow: hidden;
+}
+
+.ep-detail-card__media::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ecw-yellow, #f0cb29) 0%, rgba(240, 203, 41, 0) 68%);
+    pointer-events: none;
+}
+
+.ep-detail-card__media img { transition: transform 0.55s ease; }
+.ep-detail-card:hover .ep-detail-card__media img { transform: scale(1.04); }
+
+/* ==========================================================================
+   6. DARK ADVANTAGE BAND WITH BACKGROUND IMAGE
+   ========================================================================== */
+.ep-section--dark {
+    background-color: #141518;
+    color: #ffffff;
+}
+
+.ep-section__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.ep-section--dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(20, 21, 24, 0.88) 0%, rgba(20, 21, 24, 0.8) 55%, rgba(20, 21, 24, 0.92) 100%);
+    pointer-events: none;
+}
+
+.ep-benefit-card {
+    background-color: rgba(28, 30, 34, 0.88);
+    border: 1px solid #2d3139;
+    border-radius: 16px;
+    padding: 26px 22px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ep-benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(240, 203, 41, 0.68);
+}
+
+.ep-benefit-card h3 { font-size: 16px; color: #ffffff; margin-bottom: 10px; }
+.ep-benefit-card p { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+
+/* ==========================================================================
+   7. VIDEO GALLERY
+   ========================================================================== */
+.ep-video-poster {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #141518;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(20, 21, 24, 0.12);
+}
+
+.ep-video-poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 21, 24, 0.08) 0%, rgba(20, 21, 24, 0.44) 100%);
+}
+
+.ep-video-poster img { transition: transform 0.45s ease; }
+.ep-video-poster:hover img { transform: scale(1.06); }
+
+.ep-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: var(--ecw-yellow, #f0cb29);
+    color: #171717;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+    box-shadow: 0 0 0 8px rgba(240, 203, 41, 0.26), 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease;
+}
+
+.ep-video-poster:hover .ep-video-play { transform: translate(-50%, -50%) scale(1.08); }
+
+.ep-video-duration {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: rgba(20, 21, 24, 0.86);
+    color: #ffffff;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.ep-video-card h3 { font-size: 15px; margin-bottom: 4px; }
+.ep-video-card p { font-size: 12.5px; color: var(--ecw-text-muted, #606773); }
+
+/* ==========================================================================
+   8 & 9. FAQ, VISIT CARD & COMPACT DARK LOCATOR BANNER
+   ========================================================================== */
+.ep-faq-item {
+    background-color: #ffffff;
+    border: 1px solid #eae7de;
+    border-radius: 12px;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ep-faq-item[open] {
+    border-color: rgba(240, 203, 41, 0.85);
+    box-shadow: 0 10px 24px rgba(20, 21, 24, 0.06);
+}
+
+.ep-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--ecw-font-heading, "Archivo", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ecw-ink, #171717);
+}
+
+.ep-faq-item summary::-webkit-details-marker { display: none; }
+
+.ep-faq-item__icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #f6f4ec;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.ep-faq-item[open] .ep-faq-item__icon {
+    transform: rotate(45deg);
+    background-color: var(--ecw-yellow, #f0cb29);
+}
+
+.ep-faq-item__body { padding: 0 20px 18px; }
+.ep-faq-item__body p { font-size: 13px; }
+
+.ep-visit-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #17181c 0%, #101114 100%);
+    border: 1px solid #2c2f36;
+    border-radius: 18px;
+    padding: 32px 30px;
+    box-shadow: 0 20px 44px rgba(20, 21, 24, 0.16);
+}
+
+.ep-visit-card h2 { font-size: clamp(22px, 2.2vw, 27px); }
+
+.ep-visit-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.ep-visit-contact a { color: rgba(255, 255, 255, 0.84); font-weight: 600; }
+.ep-visit-contact a:hover { color: var(--ecw-yellow, #f0cb29); }
+.ep-visit-contact i { color: var(--ecw-yellow, #f0cb29); margin-right: 4px; }
+
+.ep-closing-section {
+    background-color: #f9f8f3;
+    padding: 0 0 70px;
+}
+
+.ep-closing-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    padding: 36px 42px 36px 52px;
+    background:
+        linear-gradient(90deg, #141518 0%, #141518 58%, rgba(20, 21, 24, 0.52) 78%, rgba(20, 21, 24, 0.12) 100%),
+        url("../images/backgrounds/cta-one-bg.jpg") right center / 52% auto no-repeat;
+    background-color: #141518;
+    border: 1px solid #262930;
+    box-shadow: 0 18px 42px rgba(20, 21, 24, 0.16);
+}
+
+.ep-closing-card__accent {
+    position: absolute;
+    top: -20px;
+    left: -26px;
+    width: 68px;
+    height: 140%;
+    background-color: var(--ecw-yellow, #f0cb29);
+    transform: skewX(-18deg);
+    pointer-events: none;
+}
+
+.ep-closing-card h2 { font-size: clamp(22px, 2.4vw, 28px); }
+
+/* Video Lightbox & Mobile Bar */
+.ep-video-dialog {
+    width: min(92vw, 900px);
+    padding: 0;
+    border: 1px solid #2c2f36;
+    border-radius: 18px;
+    background-color: #141518;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.ep-video-dialog::backdrop {
+    background-color: rgba(10, 11, 14, 0.8);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.ep-dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #262930;
+}
+
+.ep-dialog-top h2 { font-size: 16px; }
+
+.ep-video-close {
+    border: 1px solid #3a3e48;
+    background-color: #20232a;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ep-video-close:hover {
+    background-color: var(--ecw-yellow, #f0cb29);
+    border-color: var(--ecw-yellow, #f0cb29);
+    color: #171717;
+}
+
+.ep-player { aspect-ratio: 16 / 9; background-color: #000000; }
+.ep-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.ep-youtube-fallback {
+    display: block;
+    padding: 12px 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ecw-yellow, #f0cb29);
+    text-align: right;
+}
+
+.ep-mobile-bar { display: none; }
+
+/* ==========================================================================
+   Minimal Responsive Tweaks (Bootstrap handles column stacking)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .ep-hero { padding: 136px 0 64px; }
+    .ep-section { padding: 58px 0; }
+    .ep-hero-slant-frame { height: 300px; transform: skewX(-6deg); }
+    .ep-hero-slant-frame__inner { transform: skewX(6deg) scale(1.1); }
+    .ep-detail-card__body { padding: 30px 26px; }
+    .ep-detail-card__media { min-height: 250px; max-height: 320px; }
+    .ep-closing-card {
+        padding: 32px 26px 32px 36px;
+        background:
+            linear-gradient(90deg, #141518 0%, rgba(20, 21, 24, 0.9) 75%, rgba(20, 21, 24, 0.7) 100%),
+            url("../images/backgrounds/cta-one-bg.jpg") right center / cover no-repeat;
+    }
+}
+
+@media (max-width: 767px) {
+    .ecw-programs { padding-bottom: 72px; }
+    .ep-hero { padding: 118px 0 52px; }
+    .ep-hero-visual { padding: 0; }
+    .ep-hero-slant-frame { height: 240px; transform: none; border-width: 3px; }
+    .ep-hero-slant-frame__inner { transform: none; }
+    .ep-hero-badge { left: 12px; bottom: 12px; padding: 8px 14px; }
+    .ep-dark-corner { width: 92px; height: 92px; }
+    .ep-dark-corner--tl { top: -46px; left: -46px; }
+    .ep-dark-corner--br { right: -46px; bottom: -46px; }
+
+    .ecw-programs .ep-hero .ecw-btn.ecw-btn,
+    .ecw-programs .ep-detail-card .ecw-btn.ecw-btn,
+    .ecw-programs .ep-closing-card .ecw-btn.ecw-btn {
+        width: 100% !important;
+    }
+
+    .ep-detail-card .ep-pill-outline { width: 100%; }
+
+    .ep-mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 95;
+        background-color: rgba(20, 21, 24, 0.96);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid #2c2f36;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ep-mobile-bar__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        color: #b4b4ac;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .ep-mobile-bar__link--active { color: var(--ecw-yellow, #f0cb29); }
+
+    .ep-mobile-bar__call,
+    .ep-mobile-bar__book {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .ep-mobile-bar__call {
+        background-color: #1c1e22;
+        border: 1px solid #2c2f36;
+        color: #ffffff;
+    }
+
+    .ep-mobile-bar__call i { color: var(--ecw-yellow, #f0cb29); }
+    .ep-mobile-bar__book { background-color: var(--ecw-yellow, #f0cb29); color: #171717; }
+}

@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Exppress Car Wash — excellence in every detail. Professional car wash, detailing, ceramic coating and paint protection.">
+  <title>Exppress Car Wash · Excellence in Every Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Poppins:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #efcc24;
+      --ink: #1a1a15;
+      --mx: 0px;
+      --my: 0px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: white;
+      font-family: 'Poppins', Arial, Helvetica, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 5px
+    }
+
+    button,
+    a,
+    summary {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      height: calc(100svh - 68px);
+      min-height: 510px;
+      max-height: 900px;
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--yellow) 30%, var(--ink) 30%)
+    }
+
+    .nav {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      width: min(100% - 48px, 1080px);
+      height: 96px;
+      margin: auto;
+      padding: 14px 36px;
+      background: #232323;
+      border-radius: 0 0 20px 20px;
+      animation: nav-in .8s both
+    }
+
+    .brand img {
+      display: block;
+      width: 126px;
+      height: 58px;
+      object-fit: contain
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .links>a,
+    .links summary {
+      padding: 12px 0;
+      cursor: pointer;
+      list-style: none;
+      white-space: nowrap
+    }
+
+    .links summary::-webkit-details-marker {
+      display: none
+    }
+
+    .links summary:after {
+      content: '⌄';
+      margin-left: 6px
+    }
+
+    .links>a.active {
+      color: var(--yellow);
+      text-decoration: underline;
+      text-underline-offset: 7px
+    }
+
+    .links details {
+      position: relative
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: -20px;
+      min-width: 200px;
+      padding: 10px;
+      background: #292929;
+      border: 1px solid #444;
+      border-radius: 12px;
+      box-shadow: 0 16px 32px #0005
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 12px;
+      border-radius: 6px
+    }
+
+    .dropdown a:hover {
+      background: #3b3b32;
+      color: var(--yellow)
+    }
+
+    .tools {
+      display: flex;
+      gap: 9px;
+      align-items: center
+    }
+
+    .social {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #373737;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background .2s, transform .2s
+    }
+
+    .social:hover {
+      background: #63591e;
+      transform: translateY(-3px)
+    }
+
+    .menu-button {
+      margin-left: 20px;
+      width: 37px;
+      height: 37px;
+      border: 1px solid #fff6;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: grid;
+      place-content: center;
+      gap: 4px;
+      cursor: pointer
+    }
+
+    .menu-button span {
+      display: block;
+      width: 17px;
+      height: 2px;
+      background: white;
+      transition: transform .3s
+    }
+
+    .menu-button[aria-expanded=true] span:first-child {
+      transform: translateY(6px) rotate(45deg)
+    }
+
+    .menu-button[aria-expanded=true] span:nth-child(2) {
+      opacity: 0
+    }
+
+    .menu-button[aria-expanded=true] span:last-child {
+      transform: translateY(-6px) rotate(-45deg)
+    }
+
+    .menu-panel {
+      position: absolute;
+      z-index: 19;
+      right: max(24px, calc((100% - 1080px)/2));
+      top: 106px;
+      width: 280px;
+      padding: 22px;
+      background: #232323;
+      border: 1px solid #ffffff20;
+      border-radius: 16px;
+      box-shadow: 0 24px 70px #0006
+    }
+
+    .menu-panel[hidden] {
+      display: none
+    }
+
+    .menu-panel a {
+      display: block;
+      padding: 14px;
+      border-bottom: 1px solid #ffffff15;
+      font-size: 15px
+    }
+
+    .menu-panel a:hover {
+      color: var(--yellow)
+    }
+
+    h1 {
+      position: absolute;
+      z-index: 5;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      margin: 0;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 3.25vw, 55px);
+      line-height: .95;
+      letter-spacing: .01em;
+      animation: title-in 1s .15s both
+    }
+
+    h1 span {
+      font-weight: 400
+    }
+
+    h1 strong {
+      font-weight: 800
+    }
+
+    .wash {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 35%;
+      transform: translateX(-50%);
+      font-family: 'Poppins', Arial, Helvetica, sans-serif;
+      font-size: clamp(130px, 19vw, 310px);
+      line-height: .8;
+      font-weight: 900;
+      letter-spacing: -.055em;
+      white-space: nowrap;
+      animation: word-in 1.3s .25s both
+    }
+
+    .wash em {
+      position: absolute;
+      left: 8px;
+      top: -40px;
+      font: 400 36px 'Kaushan Script', cursive;
+      letter-spacing: -1px
+    }
+
+    .vehicle {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      animation: car-in 1.8s .2s both
+    }
+
+    .vehicle img {
+      position: absolute;
+      width: 120%;
+      height: auto;
+      left: -10%;
+      top: 24%;
+      transform: translate(calc(var(--mx) * .5), calc(var(--my) * .5))
+    }
+
+    .vehicle .lights {
+      z-index: 2;
+      animation: glow 5s 2s infinite alternate
+    }
+
+    .halo {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: -77%;
+      width: 66%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(110deg, #fff9, #fff1 65%, transparent);
+      pointer-events: none;
+      animation: halo-in 1.7s .3s both
+    }
+
+    .crew {
+      position: absolute;
+      z-index: 75;
+      bottom: 0;
+      left: 50%;
+      width: min(65%, 965px);
+      transform: translateX(-50%);
+      pointer-events: none
+    }
+
+    .crew img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: none;
+      animation: team-float 3s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px #0002)
+    }
+
+    .team {
+      position: absolute;
+      z-index: 6;
+      top: 48%;
+      left: max(32px, calc((100% - 1080px)/2));
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 700;
+      animation: title-in 1s .9s both
+    }
+
+    .team p {
+      margin: 0 0 16px
+    }
+
+    .avatars {
+      display: flex;
+      padding-left: 2px
+    }
+
+    .avatars img {
+      width: 35px;
+      height: 35px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: -3px;
+      transition: transform .2s
+    }
+
+    .avatars img:hover {
+      transform: translateY(-5px)
+    }
+
+    .services {
+      position: relative;
+      overflow: hidden;
+      background: #151515;
+      padding: 17px 0
+    }
+
+    .track {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite
+    }
+
+    .service-group {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      padding-right: 38px
+    }
+
+    .service {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      white-space: nowrap;
+      font-size: clamp(22px, 2.3vw, 34px);
+      font-weight: 700
+    }
+
+    .service:hover {
+      color: var(--yellow)
+    }
+
+    .service i {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 43px;
+      height: 43px;
+      background: #303030;
+      color: #e1e1d8;
+      font-style: normal;
+      font-size: 23px
+    }
+
+    .services:hover .track,
+    .services:focus-within .track {
+      animation-play-state: paused
+    }
+
+    .motion {
+      position: fixed;
+      z-index: 30;
+      bottom: 88px;
+      right: 15px;
+      border: 1px solid #ffffff40;
+      background: #232323bb;
+      color: white;
+      border-radius: 24px;
+      padding: 8px 13px;
+      font-size: 11px;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px)
+    }
+
+    .paused *,
+    .paused *:before,
+    .paused *:after {
+      animation-play-state: paused !important
+    }
+
+    .paused {
+      --mx: 0px !important;
+      --my: 0px !important
+    }
+
+    @keyframes nav-in {
+      from {
+        opacity: 0;
+        transform: translateY(-100%)
+      }
+    }
+
+    @keyframes title-in {
+      from {
+        opacity: 0;
+        translate: 0 20px
+      }
+    }
+
+    @keyframes word-in {
+      from {
+        opacity: 0;
+        scale: .85;
+        filter: blur(12px)
+      }
+    }
+
+    @keyframes car-in {
+      from {
+        opacity: 0;
+        translate: 20% 0
+      }
+    }
+
+    @keyframes halo-in {
+      from {
+        opacity: 0;
+        scale: .7
+      }
+    }
+
+    @keyframes glow {
+      from {
+        opacity: .5;
+        filter: brightness(.9)
+      }
+
+      to {
+        opacity: 1;
+        filter: brightness(1.2)
+      }
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @media(min-width:1500px) {
+      .crew {
+        width: 900px
+      }
+
+      .vehicle img {
+        top: 18%
+      }
+    }
+
+    @media(max-width:1100px) {
+      .nav {
+        padding: 12px 24px;
+        gap: 16px
+      }
+
+      .links {
+        gap: 17px;
+        font-size: 11px
+      }
+
+      .tools .social {
+        display: none
+      }
+
+      .team {
+        left: 8%;
+        font-size: 12px
+      }
+
+      .crew {
+        width: 77%
+      }
+
+      .vehicle img {
+        width: 140%;
+        left: -20%;
+        top: 29%
+      }
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        min-height: 640px;
+        height: calc(100svh - 66px);
+        max-height: 850px;
+        background: linear-gradient(90deg, var(--yellow) 24%, var(--ink) 24%)
+      }
+
+      .nav {
+        height: 78px;
+        width: calc(100% - 32px);
+        padding: 10px 20px;
+        border-radius: 0 0 16px 16px
+      }
+
+      .brand img {
+        width: 110px;
+        height: 52px
+      }
+
+      .links {
+        display: none
+      }
+
+      .menu-button {
+        margin-left: 0
+      }
+
+      .tools .social:first-child {
+        display: grid
+      }
+
+      h1 {
+        top: 20%;
+        font-size: clamp(34px, 7.5vw, 54px);
+        line-height: 1.03
+      }
+
+      .wash {
+        top: 39%;
+        font-size: 27vw
+      }
+
+      .wash em {
+        font-size: 29px;
+        top: -31px
+      }
+
+      .crew {
+        width: 113%;
+        max-width: 850px;
+        bottom: 0
+      }
+
+      .vehicle img {
+        width: 220%;
+        left: -65%;
+        top: 39%
+      }
+
+      .halo {
+        width: 113%;
+        left: -15%;
+        bottom: -43%
+      }
+
+      .team {
+        top: auto;
+        bottom: 40%;
+        left: 8%;
+        font-size: 11px;
+        line-height: 1.45
+      }
+
+      .team p {
+        margin-bottom: 9px
+      }
+
+      .avatars img {
+        width: 27px;
+        height: 27px
+      }
+
+      .service-group,
+      .service {
+        gap: 24px
+      }
+
+      .service-group {
+        padding-right: 24px
+      }
+
+      .service {
+        font-size: 23px
+      }
+
+      .service i {
+        width: 33px;
+        height: 33px;
+        font-size: 19px
+      }
+
+      .services {
+        padding: 15px 0
+      }
+
+      .motion {
+        bottom: 82px
+      }
+
+      .menu-panel {
+        right: 16px;
+        top: 88px
+      }
+    }
+
+    @media(max-width:400px) {
+      .hero {
+        min-height: 590px
+      }
+
+      .team {
+        bottom: 37%
+      }
+
+      .crew {
+        width: 140%
+      }
+
+      h1 {
+        top: 21%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation: none !important;
+        scroll-behavior: auto !important
+      }
+
+      .crew img,
+      .vehicle img {
+        transform: none
+      }
+
+      .track {
+        animation: none
+      }
+
+      .motion {
+        display: none
+      }
+    }
+
+    /* Match the index hero's two-second entrance sequence. */
+    .hero {
+      background: #1a1a15;
+    }
+
+    .background-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .yellow-panel {
+      left: 0;
+      width: 30%;
+      background: var(--yellow);
+      animation: panel-down 2s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .dark-panel {
+      right: 0;
+      width: 70%;
+      background: var(--ink);
+      animation: panel-up 2s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .vehicle {
+      animation: drive-in 2s .15s cubic-bezier(.22, 1, .36, 1) both, drive-out 1.8s 7.15s cubic-bezier(.55, 0, 1, .45) forwards;
+    }
+
+    .vehicle .lights {
+      animation: light-pulse 1.8s 2.35s ease-in-out infinite alternate both, lights-off .01s 7.15s step-end forwards;
+    }
+
+    .crew {
+      animation: none;
+    }
+
+    .crew img {
+      animation: team-float 3s ease-in-out infinite;
+    }
+
+    .wash {
+      animation: none;
+    }
+
+    .wash em {
+      animation: letter-rise .7s 2.1s both;
+    }
+
+    .wash>span {
+      display: inline-block;
+      animation: letter-rise .7s both;
+    }
+
+    .wash>span:nth-of-type(1) {
+      animation-delay: 2.1s;
+    }
+
+    .wash>span:nth-of-type(2) {
+      animation-delay: 2.3s;
+    }
+
+    .wash>span:nth-of-type(3) {
+      animation-delay: 2.5s;
+    }
+
+    .wash>span:nth-of-type(4) {
+      animation-delay: 2.7s;
+    }
+
+    .vehicle img {
+      top: auto;
+      bottom: -12%;
+      width: 120%;
+      left: -10%;
+    }
+
+    .crew {
+      width: min(65%, 965px);
+      bottom: -16px;
+    }
+
+    .replay {
+      position: fixed;
+      bottom: 88px;
+      right: 144px;
+      z-index: 30;
+      padding: 8px 13px;
+      border: 1px solid #ffffff40;
+      border-radius: 24px;
+      color: white;
+      background: #232323dd;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    @keyframes panel-down {
+      from {
+        transform: translateY(-100%);
+      }
+    }
+
+    @keyframes panel-up {
+      from {
+        transform: translateY(100%);
+      }
+    }
+
+    @keyframes drive-in {
+      from {
+        opacity: 0;
+        translate: 150vw 0;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes drive-out {
+      from {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      to {
+        opacity: 0;
+        translate: -150vw 0;
+      }
+    }
+
+    @keyframes letter-rise {
+      from {
+        opacity: 0;
+        translate: 0 100px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes lights-off {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes light-pulse {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: .92;
+      }
+    }
+
+    @keyframes team-float {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -6px;
+      }
+    }
+
+    @media(max-width:1100px) {
+      .crew {
+        width: 77%;
+      }
+
+      .vehicle img {
+        width: 140%;
+        left: -20%;
+        bottom: -7%;
+      }
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        background: var(--ink);
+      }
+
+      .yellow-panel {
+        width: 24%;
+      }
+
+      .dark-panel {
+        width: 76%;
+      }
+
+      .crew {
+        width: 113%;
+      }
+
+      .vehicle img {
+        width: 220%;
+        left: -65%;
+        bottom: 7%;
+      }
+
+      .replay {
+        bottom: 82px;
+      }
+    }
+
+    @media(max-width:400px) {
+      .crew {
+        width: 126%;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .background-panel,
+      .vehicle,
+      .vehicle .lights,
+      .crew,
+      .crew img,
+      .wash em,
+      .wash>span {
+        animation: none !important;
+      }
+
+      .vehicle .lights {
+        opacity: .92;
+      }
+
+      .replay {
+        display: none;
+      }
+    }
+
+    .service-carousel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      bottom: 18px;
+      width: 100%;
+      height: clamp(140px, 16vw, 232px);
+    }
+
+    @keyframes carousel-reveal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .service-cards.dragging {
+      cursor: grabbing;
+    }
+
+    .service-carousel[hidden] {
+      display: none;
+    }
+
+    .service-cards {
+      position: absolute;
+      inset: 0;
+      touch-action: pan-y;
+      cursor: grab;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .service-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: clamp(210px, 25.5vw, 370px);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      background: #171717;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      transform: translate3d(calc(-50% + var(--x, 0%)), calc(-50% + var(--y, 0px)), 0) perspective(1200px) rotateY(var(--angle, 0deg)) scale(var(--scale, 1));
+      z-index: var(--layer);
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: none !important;
+      animation: carousel-reveal .6s ease backwards;
+    }
+
+    .service-card.is-active {
+      border: 3px solid #ffffff;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      filter: brightness(var(--brightness, 1));
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 15%, #000e);
+    }
+
+    .service-card strong {
+      position: absolute;
+      z-index: 1;
+      bottom: 20px;
+      left: 22px;
+      right: 14px;
+      font-size: clamp(15px, 1.65vw, 25px);
+      line-height: 1.2;
+    }
+
+    .service-card strong::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 3px;
+      margin-top: 12px;
+      background: var(--yellow);
+    }
+
+    @media(max-width:760px) {
+      .service-carousel {
+        height: clamp(118px, 27vw, 156px);
+        bottom: 18px;
+        width: 100%;
+      }
+
+      .service-card {
+        width: clamp(190px, 48vw, 260px);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 16px;
+        border-width: 2px;
+      }
+
+      .service-card strong {
+        left: 12px;
+        bottom: 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .service-card {
+        animation: none;
+      }
+
+      .service-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="home">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="background-panel yellow-panel" aria-hidden="true"></div>
+      <div class="background-panel dark-panel" aria-hidden="true"></div>
+      <header class="nav">
+        <a class="brand" href="#home" aria-label="Exppress Car Wash home"><img src="assets/images/resources/logo-1.png"
+            alt="Exppress Car Wash"></a>
+        <nav class="links" aria-label="Main navigation">
+          <a href="#home" class="active" aria-current="page">Home</a>
+          <details>
+            <summary>Services</summary>
+            <div class="dropdown"><a href="programs">Car Wash</a><a href="car-detailing">Car Detailing</a><a
+                href="ceramic-coating">Ceramic Coating</a><a href="paint-protection-film">Paint Protection Film</a>
+            </div>
+          </details>
+          <details>
+            <summary>Franchise</summary>
+            <div class="dropdown"><a href="franchise">Become a Partner</a><a href="ecw-franchise-process">Franchise
+                Process</a></div>
+          </details>
+          <a href="locateouroutlets">Ask About Outlets</a>
+          <details>
+            <summary>About Us</summary>
+            <div class="dropdown"><a href="about">Our Story</a><a href="team">Our Team</a><a href="contact">Contact
+                Us</a></div>
+          </details>
+        </nav>
+        <div class="tools"><a class="social" href="https://www.facebook.com/Exppresscarwashservice"
+            aria-label="Facebook">f</a><a class="social" href="https://x.com/Exppressoffical" aria-label="X">𝕏</a><a
+            class="social" href="https://www.instagram.com/exppresscarwashofficial/" aria-label="Instagram">◎</a><a
+            class="social" href="https://www.linkedin.com/company/exppress-car-wash/"
+            aria-label="LinkedIn">in</a><button class="menu-button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="menu-panel"><span></span><span></span><span></span></button></div>
+      </header>
+      <nav class="menu-panel" id="menu-panel" aria-label="Quick navigation" hidden><a href="#home">Home</a><a
+          href="programs">Car Wash & Services ↗</a><a href="franchise">Franchise Opportunities ↗</a><a
+          href="locateouroutlets">Find an Outlet ↗</a><a href="about">About Us ↗</a><a href="contact">Contact Us ↗</a>
+      </nav>
+      <h1 id="hero-title">Excellence<br><span>in Every </span><strong>Detail</strong></h1>
+      <div class="wash" aria-hidden="true"><em>Every</em><span>W</span><span>A</span><span>S</span><span>H</span></div>
+      <div class="vehicle"><img src="assets/images/resources/Opposing Headlight and Taillight Beams113.png"
+          alt="Yellow sports car"><img class="lights"
+          src="assets/images/resources/Opposing Headlight and Taillight Beams223.png" alt="" aria-hidden="true"></div>
+      <div class="halo" aria-hidden="true"></div>
+
+      <div class="crew"><img src="assets/images/resources/banner-one-designer-ecw.png"
+          alt="Three Exppress Car Wash professionals with polishing and detailing equipment"
+          width="1065" height="474"></div>
+
+      <section class="service-carousel" aria-label="Explore car care services" aria-roledescription="carousel" hidden>
+        <div class="service-cards">
+          <a class="service-card" href="programs" aria-label="Car Wash / Foam Wash"><img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+              alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/images/resources/Opposing Headlight and Taillight Beams113.png'"><strong>Car
+              Wash / Foam Wash</strong></a>
+          <a class="service-card" href="car-detailing" aria-label="Car Detailing"><img
+              src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+              alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/images/resources/Opposing Headlight and Taillight Beams113.png'"><strong>Car
+              Detailing</strong></a>
+          <a class="service-card" href="ceramic-coating" aria-label="Ceramic Coating"><img
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+              alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/images/resources/Opposing Headlight and Taillight Beams113.png'"><strong>Ceramic
+              Coating</strong></a>
+          <a class="service-card" href="paint-protection-film" aria-label="Paint Protection Film"><img
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+              alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/images/resources/Opposing Headlight and Taillight Beams113.png'"><strong>Paint
+              Protection Film</strong></a>
+          <a class="service-card" href="programs" aria-label="Premium Wash & Dry Clean"><img
+              src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+              alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='assets/images/resources/Opposing Headlight and Taillight Beams113.png'"><strong>Premium
+              Wash & Dry Clean</strong></a>
+        </div>
+      </section>
+    </section>
+    <section class="services" aria-label="Our car care services">
+      <div class="track">
+        <div class="service-group"><a class="service" href="programs">Car Wash <i aria-hidden="true">♧</i></a><a
+            class="service" href="car-detailing">Car Detailing <i aria-hidden="true">◉</i></a><a class="service"
+            href="ceramic-coating">Ceramic Coating <i aria-hidden="true">♙</i></a><a class="service"
+            href="paint-protection-film">Paint Protection Film <i aria-hidden="true">❂</i></a><a class="service"
+            href="car-polishing">Professional Polishing <i aria-hidden="true">✧</i></a></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const toggle = document.querySelector('.menu-button'), panel = document.querySelector('.menu-panel');
+    function closeMenu() { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu') }
+    toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu') });
+    document.addEventListener('click', e => { if (!panel.contains(e.target) && !toggle.contains(e.target)) closeMenu(); document.querySelectorAll('.links details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false }) });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!panel.hidden) { closeMenu(); toggle.focus() } document.querySelectorAll('details[open]').forEach(d => d.open = false) } });
+    panel.addEventListener('click', e => { if (e.target.closest('a')) closeMenu() });
+    const track = document.querySelector('.track'), copy = track.firstElementChild.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('a').forEach(a => a.tabIndex = -1); track.append(copy);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)'), hero = document.querySelector('.hero');
+
+    const carousel = document.querySelector('.service-carousel');
+    const cards = [...carousel.querySelectorAll('.service-card')];
+    const dots = [...carousel.querySelectorAll('[data-slide]')];
+    const cardStage = carousel.querySelector('.service-cards');
+    let activeService = 0, carouselHovered = false, lastRoll = 0;
+    let rollPosition = 0, rollTarget = 0, rollFrame = 0, previousTime = 0;
+    let drag = null, suppressClickUntil = 0;
+    const wrapService = value => ((value % cards.length) + cards.length) % cards.length;
+    function renderServices() {
+      const spread = window.innerWidth <= 760 ? 96 : 158;
+      cards.forEach((card, i) => {
+        const angle = (i - rollPosition) * Math.PI * 2 / cards.length;
+        const sinA = Math.sin(angle);
+        const depth = (Math.cos(angle) + 1) / 2;
+        const prominence = Math.pow(depth, 3);
+        card.style.setProperty('--x', `${(sinA * spread).toFixed(3)}%`);
+        card.style.setProperty('--y', `${((1 - depth) * 8).toFixed(2)}px`);
+        card.style.setProperty('--angle', `${(-sinA * 24).toFixed(2)}deg`);
+        card.style.setProperty('--scale', (.46 + prominence * .54).toFixed(4));
+        card.style.opacity = (.55 + prominence * .45).toFixed(3);
+        card.style.setProperty('--layer', Math.round(depth * 100));
+        card.style.setProperty('--brightness', (.62 + prominence * .38).toFixed(3));
+        card.classList.toggle('is-active', i === activeService);
+        card.tabIndex = i === activeService ? 0 : -1;
+      });
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === activeService)));
+    }
+    function animateRoll(time) {
+      const elapsed = Math.min(time - (previousTime || time), 50);
+      previousTime = time;
+      const paused = document.body.classList.contains('paused');
+      if (!paused && !drag) {
+        rollPosition += (rollTarget - rollPosition) * (1 - Math.exp(-elapsed / 175));
+        if (Math.abs(rollTarget - rollPosition) < .0004) rollPosition = rollTarget;
+      }
+      renderServices();
+      const canAutoRoll = !paused && !drag && !reduced.matches && !carouselHovered && !carousel.contains(document.activeElement) && !document.hidden;
+      if (!canAutoRoll) lastRoll = time;
+      else if (time - lastRoll >= 3200) selectService(rollTarget + 1);
+      if (!carousel.hidden) rollFrame = requestAnimationFrame(animateRoll);
+      else { rollFrame = 0; previousTime = 0; }
+    }
+    function selectService(index) {
+      rollTarget = index;
+      activeService = wrapService(Math.round(index));
+      if (reduced.matches) rollPosition = rollTarget;
+      renderServices(); lastRoll = performance.now();
+    }
+    function showServices() {
+      carousel.hidden = false; hero.classList.add('cards-visible');
+      renderServices(); lastRoll = performance.now();
+      if (!rollFrame) rollFrame = requestAnimationFrame(animateRoll);
+    }
+    const vehicle = document.querySelector('.vehicle');
+    vehicle.addEventListener('animationstart', event => {
+      if (event.animationName === 'drive-out') vehicle.querySelector('.lights').hidden = true;
+    });
+    vehicle.addEventListener('animationend', event => {
+      if (event.animationName === 'drive-out') { vehicle.hidden = true; showServices(); }
+    });
+    carousel.addEventListener('click', event => {
+      if (performance.now() < suppressClickUntil) { event.preventDefault(); return; }
+      const button = event.target.closest('button');
+      if (button?.hasAttribute('data-slide')) {
+        const desired = Number(button.dataset.slide);
+        const base = Math.round(rollTarget);
+        let delta = wrapService(desired - wrapService(base));
+        if (delta > cards.length / 2) delta -= cards.length;
+        selectService(base + delta);
+      }
+      if (button?.hasAttribute('data-step')) selectService(Math.round(rollTarget) + Number(button.dataset.step));
+      const card = event.target.closest('.service-card');
+      if (card && cards.indexOf(card) !== activeService) {
+        event.preventDefault();
+        let delta = wrapService(cards.indexOf(card) - activeService);
+        if (delta > cards.length / 2) delta -= cards.length;
+        selectService(Math.round(rollTarget) + delta);
+      }
+    });
+    cardStage.addEventListener('dragstart', event => event.preventDefault());
+    cardStage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || document.body.classList.contains('paused')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: rollPosition, moved: false };
+    });
+    cardStage.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { drag = null; return; }
+      if (!drag.moved && Math.abs(dx) < 8) return;
+      drag.moved = true;
+      cardStage.setPointerCapture(event.pointerId);
+      cardStage.classList.add('dragging');
+      rollPosition = drag.start - dx / Math.max(100, cardStage.clientWidth * .23);
+      rollTarget = rollPosition;
+      activeService = wrapService(Math.round(rollPosition));
+      renderServices();
+    });
+    function finishDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const moved = drag.moved;
+      drag = null; cardStage.classList.remove('dragging');
+      if (cardStage.hasPointerCapture(event.pointerId)) cardStage.releasePointerCapture(event.pointerId);
+      if (moved) { suppressClickUntil = performance.now() + 350; selectService(Math.round(rollPosition)); }
+    }
+    cardStage.addEventListener('pointerup', finishDrag);
+    cardStage.addEventListener('pointercancel', finishDrag);
+    cardStage.addEventListener('lostpointercapture', finishDrag);
+    window.addEventListener('pointerup', finishDrag);
+    carousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); selectService(Math.round(rollTarget) + (event.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    carousel.addEventListener('mouseenter', () => carouselHovered = true);
+    carousel.addEventListener('mouseleave', () => { carouselHovered = false; lastRoll = performance.now(); });
+    reduced.addEventListener('change', () => { if (reduced.matches) showServices(); });
+    if (reduced.matches) showServices();
+    let frame = 0; hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || reduced.matches || document.body.classList.contains('paused')) return; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 12 + 'px'); hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 7 + 'px') }) }); hero.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); hero.style.setProperty('--mx', '0px'); hero.style.setProperty('--my', '0px') });
+  </script>
+</body>
+
+</html>

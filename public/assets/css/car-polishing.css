@@ -1,0 +1,1681 @@
+﻿/* ==========================================================================
+   Exppress Car Wash — Car Polishing, Rubbing & Waxing Page
+   Scoped strictly to .cpol-page using ECW Theme Lock tokens
+   ========================================================================== */
+
+.cpol-page {
+    --cp-yellow: #F0CB29;
+    --cp-yellow-hover: #F4D221;
+    --cp-yellow-soft: rgba(240, 203, 41, 0.16);
+    --cp-dark: #171717;
+    --cp-dark-card: #1F1F1F;
+    --cp-dark-border: #2E2E2E;
+    --cp-ink: #171717;
+    --cp-body: #414B59;
+    --cp-muted: #5F636B;
+    --cp-offwhite: #FAFAFA;
+    --cp-surface: #FFFDF9;
+    --cp-border: #E5E2DC;
+
+    background-color: #FFFFFF;
+    color: var(--cp-ink);
+    font-family: var(--crank-font, 'Poppins', system-ui, sans-serif);
+    overflow-x: clip;
+}
+
+.cpol-page *,
+.cpol-page *::before,
+.cpol-page *::after {
+    box-sizing: border-box;
+}
+
+.cpol-page h1,
+.cpol-page h2,
+.cpol-page h3,
+.cpol-page h4 {
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-weight: 800;
+    color: var(--cp-ink);
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.cpol-page p {
+    margin: 0;
+    color: var(--cp-body);
+    font-size: 15px;
+    line-height: 1.72;
+}
+
+.cpol-page a {
+    text-decoration: none;
+}
+
+.cpol-page figure {
+    margin: 0;
+}
+
+.cpol-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cpol-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Shared Section Rhythm & Eyebrows */
+.cpol-section {
+    padding: 84px 0;
+    scroll-margin-top: 96px;
+}
+
+.cpol-section--soft {
+    background-color: var(--cp-offwhite);
+    border-top: 1px solid var(--cp-border);
+    border-bottom: 1px solid var(--cp-border);
+}
+
+.cpol-section--dark {
+    background-color: var(--cp-dark);
+    color: #FFFFFF;
+}
+
+.cpol-eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cpol-eyebrow-bar {
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: var(--cp-yellow);
+    flex-shrink: 0;
+}
+
+.cpol-eyebrow {
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #5C4C06;
+    display: inline-block;
+}
+
+.cpol-eyebrow--light {
+    color: var(--cp-yellow);
+}
+
+.cpol-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 44px;
+}
+
+.cpol-head h2 {
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.cpol-head__sub {
+    max-width: 440px;
+    font-size: 14px;
+    line-height: 1.68;
+    color: var(--cp-muted);
+}
+
+.cpol-head--center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 12px;
+}
+
+.cpol-head--center .cpol-head__sub {
+    max-width: 620px;
+}
+
+.cpol-section--dark .cpol-head h2 {
+    color: #FFFFFF;
+}
+
+.cpol-section--dark .cpol-head__sub {
+    color: #B4B4AC;
+}
+
+/* Buttons (Extending ECW .thm-btn.ecw-btn) */
+.cpol-page .thm-btn.ecw-btn {
+    background-color: var(--cp-yellow);
+    color: var(--cp-dark);
+    border: 2px solid var(--cp-yellow);
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-family: var(--crank-font, 'Poppins', sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cpol-page .thm-btn.ecw-btn:hover {
+    background-color: var(--cp-yellow-hover);
+    border-color: var(--cp-yellow-hover);
+    color: var(--cp-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(240, 203, 41, 0.3);
+}
+
+.cpol-btn-secondary {
+    background-color: #FFFFFF;
+    color: var(--cp-dark);
+    border: 2px solid var(--cp-border);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: var(--crank-font, 'Poppins', sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cpol-btn-secondary:hover {
+    background-color: var(--cp-dark);
+    border-color: var(--cp-dark);
+    color: #FFFFFF;
+}
+
+.cpol-btn-dark {
+    background-color: var(--cp-dark);
+    color: #FFFFFF;
+    border: 2px solid var(--cp-dark);
+    border-radius: 999px;
+    padding: 13px 26px;
+    font-family: var(--crank-font, 'Poppins', sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cpol-btn-dark:hover {
+    background-color: #2B2B2B;
+    color: var(--cp-yellow);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   1. Hero Section
+   ========================================================================== */
+.cpol-hero {
+    background: linear-gradient(135deg, #FAFAFA 0%, #FBF9F2 100%);
+    padding: 152px 0 80px;
+    border-bottom: 1px solid var(--cp-border);
+}
+
+.cpol-breadcrumb {
+    margin-bottom: 28px;
+}
+
+.cpol-breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cp-muted);
+}
+
+.cpol-breadcrumb a {
+    color: var(--cp-muted);
+    transition: color 0.15s ease;
+}
+
+.cpol-breadcrumb a:hover {
+    color: var(--cp-dark);
+}
+
+.cpol-breadcrumb [aria-current="page"] {
+    color: var(--cp-dark);
+    font-weight: 700;
+}
+
+.cpol-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.85fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.cpol-hero h1 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.08;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.cpol-highlight-bar {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    padding: 0 4px;
+}
+
+.cpol-highlight-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 36%;
+    background-color: var(--cp-yellow);
+    z-index: -1;
+    border-radius: 3px;
+}
+
+.cpol-hero__lead {
+    font-size: 15.5px;
+    line-height: 1.75;
+    max-width: 600px;
+    margin-bottom: 28px;
+    color: var(--cp-body);
+}
+
+.cpol-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.cpol-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cp-border);
+    max-width: 600px;
+}
+
+.cpol-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cpol-trust-item i {
+    color: #8A6F00;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.cpol-trust-item strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cp-dark);
+    line-height: 1.25;
+}
+
+.cpol-trust-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--cp-muted);
+    line-height: 1.3;
+}
+
+/* Right Hero Visual Card */
+.cpol-hero-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: var(--cp-dark);
+    box-shadow: 0 24px 56px rgba(23, 23, 23, 0.2);
+}
+
+.cpol-hero-card__media {
+    position: relative;
+    aspect-ratio: 4 / 4.5;
+    background-color: var(--cp-dark);
+}
+
+.cpol-hero-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(23, 23, 23, 0.1) 0%, rgba(23, 23, 23, 0.35) 55%, rgba(23, 23, 23, 0.94) 100%);
+    pointer-events: none;
+}
+
+.cpol-live-pill {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    background-color: rgba(23, 23, 23, 0.86);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.cpol-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--cp-yellow);
+}
+
+.cpol-hero-card__overlay {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2;
+    background-color: rgba(31, 31, 31, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--cp-dark-border);
+    border-left: 4px solid var(--cp-yellow);
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: #FFFFFF;
+}
+
+.cpol-hero-card__kicker {
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.cpol-hero-card__overlay h2 {
+    font-size: 20px;
+    line-height: 1.22;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+}
+
+.cpol-hero-card__overlay p {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #C4C4BC;
+}
+
+/* ==========================================================================
+   2. Diagnostic Selector Cards
+   ========================================================================== */
+.cpol-diag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cpol-diag-card {
+    background-color: var(--cp-offwhite);
+    border: 1px solid var(--cp-border);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cpol-diag-card:hover {
+    border-color: var(--cp-yellow);
+    box-shadow: 0 12px 28px rgba(23, 23, 23, 0.06);
+    transform: translateY(-2px);
+}
+
+.cpol-diag-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #EFECE6;
+    color: var(--cp-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 18px;
+    transition: background-color 0.2s ease;
+}
+
+.cpol-diag-card:hover .cpol-diag-card__icon {
+    background-color: var(--cp-yellow);
+}
+
+.cpol-diag-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.cpol-diag-card h3 {
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.cpol-stage-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: var(--cp-yellow-soft);
+    color: #6B5700;
+    white-space: nowrap;
+}
+
+.cpol-diag-card p {
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.cpol-diag-card__rec {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--cp-border);
+}
+
+.cpol-diag-card__rec-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cp-muted);
+    margin-bottom: 4px;
+}
+
+.cpol-diag-card__rec-val {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--cp-dark);
+}
+
+.cpol-diag-card__rec-val i {
+    color: #8A6F00;
+    flex-shrink: 0;
+}
+
+.cpol-advisory-bar {
+    margin-top: 26px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: #F4F2EC;
+    border-left: 4px solid var(--cp-yellow);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cpol-advisory-bar i {
+    color: #8A6F00;
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.cpol-advisory-bar p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--cp-body);
+}
+
+/* ==========================================================================
+   3. Technical Clarification: Rubbing. Polishing. Waxing. (Dark Section)
+   ========================================================================== */
+.cpol-terms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.cpol-term-card {
+    background-color: var(--cp-dark-card);
+    border: 1px solid var(--cp-dark-border);
+    border-bottom: 3px solid var(--cp-yellow);
+    border-radius: 18px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cpol-term-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cpol-term-card__num {
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cp-yellow);
+}
+
+.cpol-term-card__badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: var(--cp-dark);
+    color: #C7C7BF;
+}
+
+.cpol-term-card h3 {
+    font-size: 22px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.cpol-term-card p {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #B8B8B0;
+    margin-bottom: 22px;
+}
+
+.cpol-term-list {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--cp-dark-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cpol-term-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #D2D2CA;
+}
+
+.cpol-term-list i {
+    color: var(--cp-yellow);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.cpol-flow-strip {
+    background-color: rgba(31, 31, 31, 0.78);
+    border: 1px solid var(--cp-dark-border);
+    border-radius: 14px;
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cpol-flow-strip__left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.cpol-flow-strip__label {
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+
+.cpol-flow-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+}
+
+.cpol-flow-sep {
+    color: #8E8E86;
+}
+
+.cpol-flow-strip__note {
+    font-size: 12px;
+    color: #A8A8A0;
+}
+
+/* ==========================================================================
+   4. 6-Stage Process Workflow
+   ========================================================================== */
+.cpol-workflow-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.cpol-workflow-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px;
+    align-items: center;
+}
+
+.cpol-workflow-row--reverse .cpol-workflow-media {
+    order: 2;
+}
+
+.cpol-workflow-media {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: var(--cp-dark);
+    box-shadow: 0 16px 36px rgba(23, 23, 23, 0.12);
+}
+
+.cpol-workflow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cpol-step-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cp-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: 0 3px 12px rgba(23, 23, 23, 0.03);
+}
+
+.cpol-step-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--cp-yellow);
+    color: var(--cp-dark);
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cpol-step-card h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.cpol-step-card p {
+    font-size: 13.5px;
+    line-height: 1.62;
+}
+
+/* ==========================================================================
+   5. Studio Gallery: The Finish Is in the Details
+   ========================================================================== */
+.cpol-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cpol-gallery-card {
+    background-color: var(--cp-offwhite);
+    border: 1px solid var(--cp-border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(23, 23, 23, 0.04);
+}
+
+.cpol-gallery-card__media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    background-color: var(--cp-dark);
+}
+
+.cpol-gallery-tag {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background-color: rgba(23, 23, 23, 0.84);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--cp-yellow);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.cpol-gallery-card__body {
+    padding: 20px 22px;
+}
+
+.cpol-gallery-card__body h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.cpol-gallery-card__body p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. Why Choose Exppress Car Wash (4 Dark Cards)
+   ========================================================================== */
+.cpol-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.cpol-why-card {
+    background-color: var(--cp-dark-card);
+    border: 1px solid var(--cp-dark-border);
+    border-bottom: 3px solid var(--cp-yellow);
+    border-radius: 16px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cpol-why-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: rgba(240, 203, 41, 0.12);
+    color: var(--cp-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.cpol-why-card h3 {
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+}
+
+.cpol-why-card p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #B4B4AC;
+}
+
+/* ==========================================================================
+   7. Service Comparison Matrix (5 Tiers)
+   ========================================================================== */
+.cpol-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cpol-matrix-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cp-border);
+    border-radius: 16px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.cpol-matrix-card--active {
+    border: 2px solid var(--cp-yellow);
+    box-shadow: 0 12px 28px rgba(240, 203, 41, 0.18);
+}
+
+.cpol-matrix-pill {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--cp-yellow);
+    color: var(--cp-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.cpol-matrix-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cp-muted);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.cpol-matrix-card--active .cpol-matrix-kicker {
+    color: #7A6200;
+}
+
+.cpol-matrix-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.cpol-matrix-card h3 a {
+    color: var(--cp-ink);
+}
+
+.cpol-matrix-card h3 a:hover {
+    color: #7A6200;
+}
+
+.cpol-matrix-desc {
+    font-size: 12.5px;
+    line-height: 1.58;
+    margin-bottom: 18px;
+}
+
+.cpol-matrix-meta {
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--cp-border);
+}
+
+.cpol-matrix-meta dt {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cp-muted);
+    margin-top: 10px;
+}
+
+.cpol-matrix-meta dt:first-child {
+    margin-top: 0;
+}
+
+.cpol-matrix-meta dd {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cp-dark);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   8. Aftercare Guidance
+   ========================================================================== */
+.cpol-aftercare-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 44px;
+    align-items: center;
+}
+
+.cpol-aftercare-media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--cp-dark);
+    box-shadow: 0 16px 36px rgba(23, 23, 23, 0.12);
+}
+
+.cpol-aftercare-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 48%, rgba(23, 23, 23, 0.84) 100%);
+    pointer-events: none;
+}
+
+.cpol-aftercare-caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    z-index: 2;
+    color: #FFFFFF;
+}
+
+.cpol-aftercare-caption span {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cp-yellow);
+    margin-bottom: 3px;
+}
+
+.cpol-aftercare-caption p {
+    font-size: 12.5px;
+    color: #E2E2DA;
+    line-height: 1.45;
+}
+
+.cpol-aftercare-copy h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.cpol-aftercare-copy > p {
+    margin-bottom: 24px;
+}
+
+.cpol-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.cpol-rule-item {
+    background-color: var(--cp-offwhite);
+    border: 1px solid var(--cp-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cpol-rule-item i {
+    color: #8A6F00;
+    font-size: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.cpol-rule-item p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--cp-ink);
+}
+
+.cpol-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cp-dark);
+    border-bottom: 2px solid var(--cp-yellow);
+    padding-bottom: 3px;
+}
+
+.cpol-text-link:hover {
+    color: #7A6200;
+}
+
+/* ==========================================================================
+   9. Split Consultation & Booking Form Card
+   ========================================================================== */
+.cpol-booking-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--cp-border);
+    box-shadow: 0 22px 50px rgba(23, 23, 23, 0.1);
+}
+
+.cpol-booking-info {
+    background-color: var(--cp-dark);
+    color: #FFFFFF;
+    padding: 42px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.cpol-booking-info h2 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 10px 0 14px;
+}
+
+.cpol-booking-info > div > p {
+    font-size: 14px;
+    color: #C2C2BA;
+}
+
+.cpol-info-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cpol-info-tile {
+    background-color: var(--cp-dark-card);
+    border: 1px solid var(--cp-dark-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cpol-info-tile i {
+    color: var(--cp-yellow);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.cpol-info-tile strong {
+    display: block;
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 15px;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+}
+
+.cpol-info-tile span,
+.cpol-info-tile a {
+    font-size: 12.5px;
+    color: #B4B4AC;
+}
+
+.cpol-info-tile a {
+    color: var(--cp-yellow);
+    font-weight: 700;
+}
+
+/* Form Panel */
+.cpol-booking-form-wrap {
+    background-color: #FFFFFF;
+    padding: 42px 40px;
+}
+
+.cpol-booking-form-wrap h3 {
+    font-size: 24px;
+    margin: 6px 0 6px;
+}
+
+.cpol-booking-form-sub {
+    font-size: 13px;
+    color: var(--cp-muted);
+    margin-bottom: 22px;
+}
+
+.cpol-form-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cpol-form-alert--success {
+    background-color: #EEF8EE;
+    border: 1px solid #B7DFB9;
+    color: #1B5E20;
+}
+
+.cpol-form-alert--error {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+}
+
+.cpol-form-alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.cpol-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.cpol-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cpol-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cpol-field--full {
+    grid-column: 1 / -1;
+}
+
+.cpol-field label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cp-dark);
+}
+
+.cpol-field input,
+.cpol-field select,
+.cpol-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #D6D2C8;
+    background-color: var(--cp-offwhite);
+    color: var(--cp-dark);
+    font-family: var(--crank-font, 'Poppins', sans-serif);
+    font-size: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cpol-field textarea {
+    min-height: 82px;
+    resize: vertical;
+}
+
+.cpol-field input:focus,
+.cpol-field select:focus,
+.cpol-field textarea:focus {
+    outline: none;
+    border-color: #9A7D00;
+    background-color: #FFFFFF;
+}
+
+.cpol-field-error {
+    font-size: 11.5px;
+    color: #B91C1C;
+    font-weight: 600;
+}
+
+.cpol-form-submit {
+    width: 100%;
+}
+
+.cpol-form-footnote {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--cp-muted);
+    text-align: center;
+}
+
+/* ==========================================================================
+   10. FAQ Accordion (Centered Single Column)
+   ========================================================================== */
+.cpol-faq-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.cpol-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cpol-faq details {
+    background-color: var(--cp-offwhite);
+    border: 1px solid var(--cp-border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.cpol-faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cp-dark);
+    line-height: 1.4;
+}
+
+.cpol-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.cpol-faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #ECE9E0;
+    color: var(--cp-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cpol-faq details[open] .cpol-faq-icon {
+    background-color: var(--cp-yellow);
+    transform: rotate(180deg);
+}
+
+.cpol-faq details p {
+    padding: 0 22px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cp-body);
+}
+
+/* ==========================================================================
+   11. Related Services + Franchise Strip
+   ========================================================================== */
+.cpol-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cpol-related-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cp-border);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cpol-related-card:hover {
+    border-color: var(--cp-yellow);
+    box-shadow: 0 12px 26px rgba(23, 23, 23, 0.06);
+    transform: translateY(-2px);
+}
+
+.cpol-related-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--cp-dark);
+    color: var(--cp-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.cpol-related-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cpol-related-card p {
+    font-size: 13.5px;
+    line-height: 1.62;
+    margin-bottom: 20px;
+}
+
+.cpol-related-card__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7A6200;
+}
+
+.cpol-franchise-strip {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cp-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cpol-franchise-strip p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cp-ink);
+}
+
+/* ==========================================================================
+   12. Bottom Yellow Impact Action Strip
+   ========================================================================== */
+.cpol-impact-strip {
+    background-color: var(--cp-yellow);
+    padding: 46px 0;
+}
+
+.cpol-impact-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.cpol-impact-strip__eyebrow {
+    display: block;
+    font-family: var(--crank-font-two, 'Archivo', sans-serif);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cp-dark);
+    margin-bottom: 4px;
+}
+
+.cpol-impact-strip h2 {
+    font-size: clamp(24px, 2.8vw, 34px);
+    line-height: 1.12;
+    text-transform: uppercase;
+    color: var(--cp-dark);
+}
+
+.cpol-impact-strip__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Mobile Sticky Bottom Bar (<= 767px only) */
+.cpol-mobile-bar {
+    display: none;
+}
+
+/* Focus Accessibility */
+.cpol-page a:focus-visible,
+.cpol-page button:focus-visible,
+.cpol-page summary:focus-visible {
+    outline: 3px solid #8A6F00 !important;
+    outline-offset: 3px;
+}
+
+.cpol-section--dark a:focus-visible,
+.cpol-booking-info a:focus-visible,
+.cpol-impact-strip a:focus-visible {
+    outline-color: var(--cp-dark) !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1199px) {
+    .cpol-why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cpol-matrix-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .cpol-hero {
+        padding: 132px 0 60px;
+    }
+
+    .cpol-hero-grid,
+    .cpol-workflow-row,
+    .cpol-aftercare-grid,
+    .cpol-booking-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .cpol-workflow-row--reverse .cpol-workflow-media {
+        order: 0;
+    }
+
+    .cpol-hero-card__media {
+        aspect-ratio: 16 / 10;
+    }
+
+    .cpol-section {
+        padding: 60px 0;
+    }
+
+    .cpol-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 32px;
+    }
+
+    .cpol-head--center {
+        align-items: center;
+    }
+
+    .cpol-diag-grid,
+    .cpol-terms-grid,
+    .cpol-gallery-grid,
+    .cpol-related-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cpol-matrix-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .cpol-page {
+        padding-bottom: 72px;
+    }
+
+    .cpol-container {
+        padding: 0 18px;
+    }
+
+    .cpol-hero {
+        padding: 116px 0 44px;
+    }
+
+    .cpol-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .cpol-hero__actions .thm-btn.ecw-btn,
+    .cpol-hero__actions .cpol-btn-secondary {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cpol-trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cpol-trust-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        background-color: #F2EFE8;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .cpol-hero-card__overlay {
+        position: static;
+        border-radius: 0;
+        border: 0;
+        border-top: 3px solid var(--cp-yellow);
+    }
+
+    .cpol-why-grid,
+    .cpol-matrix-grid,
+    .cpol-rules-grid,
+    .cpol-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cpol-booking-info,
+    .cpol-booking-form-wrap {
+        padding: 28px 20px;
+    }
+
+    .cpol-impact-strip__actions {
+        width: 100%;
+    }
+
+    .cpol-impact-strip__actions .cpol-btn-dark {
+        width: 100%;
+    }
+
+    /* Fixed Mobile Bottom Nav Bar */
+    .cpol-mobile-bar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        background-color: rgba(255, 255, 255, 0.96);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--cp-border);
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 18px rgba(23, 23, 23, 0.08);
+    }
+
+    .cpol-mobile-bar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 48px;
+        border-radius: 10px;
+        color: var(--cp-muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .cpol-mobile-bar a i {
+        font-size: 17px;
+    }
+
+    .cpol-mobile-bar a.is-active {
+        background-color: var(--cp-yellow);
+        color: var(--cp-dark);
+        font-weight: 800;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cpol-page *,
+    .cpol-page *::before,
+    .cpol-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

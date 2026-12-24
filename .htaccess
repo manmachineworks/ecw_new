@@ -1,0 +1,49 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Block direct web access to sensitive Laravel files and directories
+    RewriteRule ^(\.env.*|\.git(/.*)?|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|tailwind\.config\.js|postcss\.config\.js|README\.md|CHANGELOG\.md|action\.md)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|docs|node_modules|resources|routes|tests|vendor)(/|$) - [F,L,NC]
+    RewriteRule \.(xlsx|zip|sql|bak|log)$ - [F,L,NC]
+
+    # Redirect any external request containing /public to remove /public from the URL
+    RewriteCond %{THE_REQUEST} \s/+(.*/)?public(?:/([^\s?]*))?[\s?] [NC]
+    RewriteRule ^ /%1%2 [R=301,L,NE]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Serve public static assets directly without /public in the URL
+    RewriteRule ^(assets|build|storage)/(.*)$ public/$1/$2 [L]
+    RewriteRule ^(favicon\.ico|robots\.txt)$ public/$1 [L]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send all remaining requests to the root front controller (index.php)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Extra protection for dotfiles even if mod_rewrite is disabled
+<FilesMatch "^\.(env|git|htaccess|editorconfig|styleci)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

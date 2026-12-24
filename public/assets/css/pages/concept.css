@@ -1,0 +1,281 @@
+/* ==========================================================================
+   The Exppress Concept Page UI/UX Refinements
+   Preserves existing Exppress dark/yellow/cream theme & 4-pillar + table
+   layout while fixing invisible headings, adding pillar photography, and
+   upgrading comparison table contrast & polish.
+   ========================================================================== */
+
+.concept-page-wrap {
+  background: #ffffff;
+  color: #171717;
+}
+
+/* Override dark.css white-on-white section headings */
+.concept-page-wrap .section-title {
+  margin-top: 0;
+  margin-bottom: 44px;
+}
+
+.concept-page-wrap .section-title__tagline-box {
+  margin-bottom: 12px;
+}
+
+.concept-page-wrap .section-title__tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(240, 203, 41, 0.2);
+  color: #7a6000 !important;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.concept-page-wrap .section-title__tagline::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c49b00;
+}
+
+.concept-page-wrap .section-title__title {
+  color: #171717 !important;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.concept-page-wrap .section-title__lead {
+  color: #555d6b;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. Core Pillars Section (4-column grid with photo headers & icon badges)
+   -------------------------------------------------------------------------- */
+.concept-pillars {
+  padding: 78px 0 84px;
+  background: #ffffff;
+}
+
+.concept-pillar-card {
+  background: #ffffff;
+  border: 1px solid #e8eaef !important;
+  border-radius: 22px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.05) !important;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.concept-pillar-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--crank-base, #f0cb29) !important;
+  box-shadow: 0 20px 44px rgba(23, 23, 23, 0.1) !important;
+}
+
+.concept-pillar-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #171717;
+}
+
+.concept-pillar-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.concept-pillar-card:hover .concept-pillar-card__media img {
+  transform: scale(1.05);
+}
+
+.concept-pillar-card__body {
+  padding: 0 22px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.concept-pillar-card__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--crank-base, #f0cb29);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-top: -29px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 2;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(23, 23, 23, 0.14);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.concept-pillar-card:hover .concept-pillar-card__icon {
+  transform: scale(1.06);
+  background: #171717;
+  color: var(--crank-base, #f0cb29);
+}
+
+.concept-pillar-card__title {
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0 0 10px;
+}
+
+.concept-pillar-card__text {
+  color: #555d6b;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Comparison Table Section ("The Difference")
+   -------------------------------------------------------------------------- */
+.concept-comparison {
+  padding: 80px 0 88px;
+  background: #f7f4e8;
+  border-top: 1px solid #ede7cf;
+  border-bottom: 1px solid #ede7cf;
+}
+
+.concept-table-card {
+  background: #ffffff;
+  border: 1px solid #e6dfc3;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(23, 23, 23, 0.07);
+}
+
+.concept-table {
+  margin-bottom: 0;
+  font-size: 15px;
+  border-collapse: collapse;
+}
+
+.concept-table thead th {
+  background: #171717;
+  color: #ffffff;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 20px 24px;
+  border-color: rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+.concept-table thead th.concept-table__col-exppress {
+  color: var(--crank-base, #f0cb29);
+  background: #1f1e18;
+}
+
+.concept-table tbody td {
+  padding: 20px 24px;
+  vertical-align: middle;
+  border-color: #eceae0;
+  line-height: 1.55;
+}
+
+.concept-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.concept-table tbody tr:hover td {
+  background-color: #faf9f4;
+}
+
+.concept-table tbody td.concept-table__aspect {
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-weight: 700;
+  color: #171717;
+  width: 24%;
+}
+
+.concept-table tbody td.concept-table__traditional {
+  color: #5f6572;
+  width: 38%;
+}
+
+.concept-table tbody td.concept-table__exppress {
+  background: #fffdf3;
+  color: #171717;
+  font-weight: 600;
+  width: 38%;
+}
+
+.concept-table tbody tr:hover td.concept-table__exppress {
+  background: #fff8d9;
+}
+
+.concept-table__cell-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.concept-table__icon-bad {
+  color: #c25b56;
+  font-size: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.concept-table__icon-good {
+  color: #c79a00;
+  font-size: 17px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .concept-pillars,
+  .concept-comparison {
+    padding: 60px 0 66px;
+  }
+
+  .concept-table thead th,
+  .concept-table tbody td {
+    padding: 16px 18px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .concept-pillars,
+  .concept-comparison {
+    padding: 48px 0 54px;
+  }
+
+  .concept-table {
+    min-width: 620px;
+  }
+}

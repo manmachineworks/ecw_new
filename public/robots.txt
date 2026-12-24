@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /blog/preview/
+Disallow: /blog/search
+
+Sitemap: https://www.exppresscarwash.com/sitemap.xml
+Sitemap: https://www.exppresscarwash.com/blog/sitemap.xml

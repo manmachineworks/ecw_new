@@ -1,0 +1,1069 @@
+/* ==========================================================================
+   Panoramic Sunroof PPF (Ultraguard Sunroof PPF) Page
+   Matches the Exppress Car Wash light-first homepage visual language:
+   white (#ffffff) & soft warm (#f6f6f1) canvases, bold #171717 typography
+   with #F0CB29 yellow highlights, strategic dark (#171717) showcase bands,
+   and crisp high-contrast pill buttons.
+   ========================================================================== */
+
+.sp-page-shell {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.sp-page {
+  --sp-white: #ffffff;
+  --sp-soft: #f6f6f1;
+  --sp-warm: #fffdf5;
+  --sp-dark: #171717;
+  --sp-ink: #171717;
+  --sp-muted: #585d68;
+  --sp-border: #e5e6df;
+  --sp-yellow: var(--crank-base, #f0cb29);
+  background: var(--sp-white);
+  color: var(--sp-ink);
+  overflow: clip;
+}
+
+.sp-page * {
+  box-sizing: border-box;
+}
+
+.sp-page h2,
+.sp-page h3,
+.sp-page h4 {
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  color: var(--sp-ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sp-page p {
+  font-family: var(--crank-font, "Poppins", sans-serif);
+  color: var(--sp-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Homepage-style slanted yellow highlight mark behind key headline phrase */
+.sp-mark {
+  position: relative;
+  display: inline-block;
+  padding: 0 10px 2px;
+  z-index: 1;
+}
+
+.sp-mark::before {
+  content: "";
+  position: absolute;
+  inset: 4px -2px 2px -2px;
+  background: var(--sp-yellow);
+  transform: skewX(-10deg);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.sp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(240, 203, 41, 0.2);
+  color: #7a6000;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sp-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c49b00;
+}
+
+.sp-section {
+  padding: 76px 0;
+  background: var(--sp-white);
+}
+
+.sp-section--soft {
+  background: var(--sp-soft);
+  border-top: 1px solid #ecece4;
+  border-bottom: 1px solid #ecece4;
+}
+
+.sp-section--dark {
+  background: linear-gradient(155deg, #171717 0%, #1f1e18 100%);
+  color: #ffffff;
+}
+
+.sp-section--dark h2,
+.sp-section--dark h3,
+.sp-section--dark h4 {
+  color: #ffffff;
+}
+
+.sp-section--dark p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.sp-section--dark .sp-eyebrow {
+  background: rgba(240, 203, 41, 0.16);
+  color: var(--sp-yellow);
+}
+
+.sp-section--dark .sp-eyebrow::before {
+  background: var(--sp-yellow);
+}
+
+.sp-section--dark .sp-mark {
+  color: #171717;
+}
+
+/* High-contrast CTA buttons (beats default.css) */
+.sp-page .thm-btn.ecw-btn {
+  --ecw-btn-surface: #f0cb29;
+  --ecw-btn-label: #171717;
+  --ecw-btn-fill: #171717;
+  min-height: 50px !important;
+  padding: 14px 28px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  transition: color 250ms ease !important;
+}
+
+.sp-page .thm-btn.ecw-btn:hover,
+.sp-page .thm-btn.ecw-btn:focus-visible,
+.sp-page .thm-btn.ecw-btn:active {
+  --ecw-btn-label: #ffffff;
+}
+
+.sp-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1.5px solid #171717;
+  background: #ffffff;
+  color: #171717 !important;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.sp-btn-outline:hover {
+  background: #171717;
+  color: #ffffff !important;
+}
+
+.sp-btn-outline--light {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+}
+
+.sp-btn-outline--light:hover {
+  background: var(--sp-yellow);
+  border-color: var(--sp-yellow);
+  color: #171717 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. Light Split Hero Showcase (Matches Exppress Homepage Split Rhythm)
+   -------------------------------------------------------------------------- */
+.sp-hero-section {
+  padding: 72px 0 76px;
+  background: linear-gradient(120deg, #ffffff 0%, #fffdf4 100%);
+  border-bottom: 1px solid #ecece4;
+}
+
+.sp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.sp-hero-title {
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.14;
+  margin: 0 0 18px;
+}
+
+.sp-hero-copy {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4d525d;
+  margin: 0 0 26px;
+  max-width: 560px;
+}
+
+.sp-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sp-border);
+}
+
+.sp-hero-metric {
+  background: #fffdf5;
+  border: 1px solid #efe6c2;
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.sp-hero-metric strong {
+  display: block;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: #171717;
+  line-height: 1.2;
+}
+
+.sp-hero-metric span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c6200;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 3px;
+}
+
+/* Slanted yellow backdrop frame matching homepage studio imagery */
+.sp-hero-media {
+  position: relative;
+  isolation: isolate;
+}
+
+.sp-hero-media::before {
+  content: "";
+  position: absolute;
+  inset: -14px -16px 18px 22px;
+  background: var(--sp-yellow);
+  border-radius: 22px;
+  transform: skewX(-3deg);
+  z-index: -1;
+}
+
+.sp-hero-media__frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #e5e6df;
+  box-shadow: 0 24px 54px rgba(23, 23, 23, 0.14);
+  aspect-ratio: 16 / 10;
+  background: #171717;
+}
+
+.sp-hero-media__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-hero-media__caption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: #171717;
+  color: #ffffff;
+  border-left: 4px solid var(--sp-yellow);
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+.sp-hero-media__caption span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sp-yellow);
+}
+
+.sp-hero-media__caption strong {
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 15px;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Panoramic Overview Split (Soft Light Section)
+   -------------------------------------------------------------------------- */
+.sp-overview__title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+  max-width: 680px;
+  margin: 0 0 36px;
+}
+
+.sp-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.sp-overview-item {
+  background: #ffffff;
+  border: 1px solid var(--sp-border);
+  border-top: 4px solid var(--sp-yellow);
+  border-radius: 20px;
+  padding: 30px 28px;
+  box-shadow: 0 12px 30px rgba(23, 23, 23, 0.045);
+}
+
+.sp-overview-item__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sp-yellow);
+  color: #171717;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.sp-overview-item h3 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.sp-overview-item p {
+  margin: 0;
+}
+
+.sp-overview-note {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e2e2d8;
+  font-size: 13.5px;
+  color: #666c78;
+}
+
+/* --------------------------------------------------------------------------
+   3. 5-Layer TPU Film Structure Diagram (Strategic Dark Band)
+   -------------------------------------------------------------------------- */
+.sp-layers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.sp-layers-visual {
+  background: radial-gradient(circle at 50% 50%, rgba(240, 203, 41, 0.14) 0%, rgba(255, 255, 255, 0.03) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 36px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-layers-visual svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.sp-layers-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sp-layers-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.sp-layers-list li:hover {
+  border-color: rgba(240, 203, 41, 0.55);
+  background: rgba(240, 203, 41, 0.07);
+}
+
+.sp-layers-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sp-yellow);
+  color: #171717;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sp-layers-list strong {
+  display: block;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.sp-layers-list span {
+  display: block;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   4. Why Choose Ultraguard Sunroof PPF (Clean White Section)
+   -------------------------------------------------------------------------- */
+.sp-why-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.sp-why__title {
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 1.18;
+  margin: 0 0 16px;
+}
+
+.sp-why-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sp-why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #2c313b;
+}
+
+.sp-why-list i {
+  color: #c79a00;
+  font-size: 16px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.sp-why-photo {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--sp-border);
+  box-shadow: 0 22px 50px rgba(23, 23, 23, 0.12);
+  aspect-ratio: 16 / 10;
+}
+
+.sp-why-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   5 & 6. Technical Specification Panels (Clean Light Cards + Dark Headers)
+   -------------------------------------------------------------------------- */
+.sp-spec-panel {
+  background: #ffffff;
+  border: 1px solid var(--sp-border);
+  border-radius: 26px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 16px 44px rgba(23, 23, 23, 0.065);
+}
+
+.sp-spec-panel + .sp-spec-panel {
+  margin-top: 32px;
+}
+
+.sp-spec-media {
+  position: relative;
+  background: #171717;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.sp-spec-media > img {
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-spec-table-wrap {
+  padding: 34px 36px;
+  background: #ffffff;
+  border-left: 4px solid var(--sp-yellow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sp-spec-panel--alt .sp-spec-table-wrap {
+  border-left: 0;
+  border-right: 4px solid var(--sp-yellow);
+}
+
+.sp-spec-table-title {
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c6200;
+  margin-bottom: 14px;
+}
+
+.sp-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.sp-spec-table thead th {
+  text-align: left;
+  padding: 12px 14px;
+  background: #171717;
+  color: var(--sp-yellow);
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sp-spec-table thead th:first-child {
+  border-top-left-radius: 10px;
+  color: #ffffff;
+}
+
+.sp-spec-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.sp-spec-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #ecece4;
+  color: #4a505c;
+  vertical-align: middle;
+}
+
+.sp-spec-table tbody tr:nth-child(even) td {
+  background: #faf9f4;
+}
+
+.sp-spec-table tbody td:first-child {
+  font-weight: 600;
+  color: #171717;
+  width: 54%;
+}
+
+.sp-spec-table tbody td:last-child {
+  color: #171717;
+  font-weight: 600;
+}
+
+.sp-spec-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Guarantee Badges + Car #2 (Warm Light Ivory Surface) */
+.sp-spec-guarantees {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fffdf5;
+}
+
+.sp-guarantee-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sp-guarantee-badge {
+  background: #ffffff;
+  border: 1px solid #efe5be;
+  border-radius: 16px;
+  padding: 16px 10px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(23, 23, 23, 0.04);
+}
+
+.sp-guarantee-badge__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sp-yellow);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.sp-guarantee-badge strong {
+  display: block;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 14px;
+  color: #171717;
+  line-height: 1.25;
+}
+
+.sp-guarantee-badge span {
+  display: block;
+  font-size: 11.5px;
+  color: #666c78;
+  margin-top: 2px;
+}
+
+.sp-spec-guarantees__photo {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e7e2cc;
+  aspect-ratio: 16 / 9;
+}
+
+.sp-spec-guarantees__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   7. Benefits of Ultraguard Sunroof PPF (Strategic Dark Band like Homepage)
+   -------------------------------------------------------------------------- */
+.sp-benefits-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.sp-benefits-photo {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 203, 41, 0.32);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
+  aspect-ratio: 3 / 4;
+}
+
+.sp-benefits-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-benefits__title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+  margin: 0 0 14px;
+}
+
+.sp-benefits-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.sp-benefit-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sp-benefit-card:hover {
+  border-color: rgba(240, 203, 41, 0.55);
+  transform: translateY(-3px);
+}
+
+.sp-benefit-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sp-yellow);
+  color: #171717;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.sp-benefit-card h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.sp-benefit-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Studio Finish Gallery Mosaic (Clean White Section)
+   -------------------------------------------------------------------------- */
+.sp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.sp-gallery-item {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--sp-border);
+  box-shadow: 0 12px 30px rgba(23, 23, 23, 0.06);
+  aspect-ratio: 16 / 10;
+  position: relative;
+  background: #171717;
+}
+
+.sp-gallery-item--wide {
+  grid-column: span 2;
+  aspect-ratio: 21 / 10;
+}
+
+.sp-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.sp-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   9. Sunroof PPF FAQs (Light Section matching Homepage FAQ style)
+   -------------------------------------------------------------------------- */
+.sp-faq-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.sp-faq-title {
+  font-size: clamp(28px, 3.2vw, 38px);
+  margin: 0 0 28px;
+}
+
+.sp-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-faq-list details {
+  background: #ffffff;
+  border: 1px solid var(--sp-border);
+  border-radius: 16px;
+  padding: 0 24px;
+  box-shadow: 0 6px 20px rgba(23, 23, 23, 0.035);
+}
+
+.sp-faq-list details[open] {
+  border-color: var(--sp-yellow);
+}
+
+.sp-faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  cursor: pointer;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.sp-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-faq-list summary span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(240, 203, 41, 0.22);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.sp-faq-list details[open] summary span {
+  transform: rotate(45deg);
+  background: var(--sp-yellow);
+}
+
+.sp-faq-list details p {
+  font-size: 14.5px;
+  color: #555d6b;
+  margin: 0 0 20px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Inline CTA Card & 11. Explore PPF Types (Light White Section)
+   -------------------------------------------------------------------------- */
+.sp-cta-card {
+  background: linear-gradient(125deg, #171717 0%, #26241b 100%);
+  border-left: 6px solid var(--sp-yellow);
+  border-radius: 24px;
+  padding: 46px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-shadow: 0 22px 50px rgba(18, 18, 18, 0.14);
+}
+
+.sp-cta-card .sp-eyebrow {
+  background: rgba(240, 203, 41, 0.18);
+  color: var(--sp-yellow);
+}
+
+.sp-cta-card h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.sp-cta-card p {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 540px;
+  margin: 0;
+}
+
+.sp-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.sp-cta-card .thm-btn.ecw-btn {
+  --ecw-btn-fill: #ffffff;
+}
+
+.sp-cta-card .thm-btn.ecw-btn:hover,
+.sp-cta-card .thm-btn.ecw-btn:focus-visible {
+  --ecw-btn-label: #171717;
+}
+
+.sp-explore-section {
+  padding: 0 0 76px;
+  background: #ffffff;
+}
+
+.sp-explore-title {
+  font-size: 22px;
+  margin: 0 0 22px;
+}
+
+.sp-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.sp-explore-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f8f8f4;
+  border: 1px solid var(--sp-border);
+  color: #171717 !important;
+  font-family: var(--crank-font-two, "Archivo", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sp-explore-link i {
+  color: #9e7e00;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.sp-explore-link:hover {
+  border-color: var(--sp-yellow);
+  background: #fffdf2;
+  transform: translateY(-2px);
+}
+
+.sp-explore-link:hover i {
+  transform: translateX(3px);
+}
+
+.sp-explore-link--active {
+  border-color: var(--sp-yellow);
+  background: var(--sp-yellow);
+  color: #171717 !important;
+  font-weight: 700;
+}
+
+.sp-explore-link--active i {
+  color: #171717;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+  .sp-explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sp-hero-section,
+  .sp-section {
+    padding: 58px 0;
+  }
+
+  .sp-hero-grid,
+  .sp-overview-grid,
+  .sp-layers-grid,
+  .sp-why-grid,
+  .sp-spec-panel,
+  .sp-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-spec-table-wrap,
+  .sp-spec-panel--alt .sp-spec-table-wrap {
+    border-left: 0;
+    border-right: 0;
+    border-top: 4px solid var(--sp-yellow);
+  }
+
+  .sp-benefits-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .sp-gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sp-gallery-item--wide {
+    grid-column: span 2;
+  }
+
+  .sp-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 32px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sp-hero-section,
+  .sp-section {
+    padding: 46px 0;
+  }
+
+  .sp-hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sp-spec-table-wrap,
+  .sp-spec-guarantees {
+    padding: 24px 20px;
+  }
+
+  .sp-guarantee-badges,
+  .sp-benefits-cards,
+  .sp-gallery-grid,
+  .sp-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-gallery-item--wide {
+    grid-column: span 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .sp-cta-card {
+    padding: 28px 22px;
+  }
+
+  .sp-cta-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sp-cta-actions .ecw-btn.ecw-btn,
+  .sp-cta-actions .sp-btn-outline {
+    width: 100% !important;
+  }
+}

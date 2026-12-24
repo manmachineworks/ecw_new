@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="tdh-title">
+  <title id="tdh-title">The Detailing Habitat car silhouette</title>
+  <style>
+    .tdh-red { fill: #D32429; }
+    .tdh-charcoal { fill: #35363A; }
+    .tdh-reveal-mask { transform-box: fill-box; transform-origin: left center; }
+    .tdh-mark { animation: tdh-loop 4.2s linear infinite; }
+    @keyframes tdh-loop {
+      0%, 84% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+    .tdh-body-mask { animation: tdh-body-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-body-reveal {
+      0% { transform: scaleX(0); }
+      34%, 100% { transform: scaleX(1); }
+    }
+    .tdh-roof-mask { animation: tdh-roof-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-roof-reveal {
+      0%, 16% { transform: scaleX(0); }
+      43%, 100% { transform: scaleX(1); }
+    }
+    .tdh-window-mask { animation: tdh-window-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-window-reveal {
+      0%, 30% { transform: scaleX(0); }
+      46%, 100% { transform: scaleX(1); }
+    }
+    .tdh-front-mask { animation: tdh-front-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-front-reveal {
+      0%, 37% { transform: scaleX(0); }
+      55%, 100% { transform: scaleX(1); }
+    }
+    .tdh-rear-mask { animation: tdh-rear-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-rear-reveal {
+      0%, 42% { transform: scaleX(0); }
+      61%, 100% { transform: scaleX(1); }
+    }
+    .tdh-tail-top-mask { animation: tdh-tail-top-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-tail-top-reveal {
+      0%, 52% { transform: scaleX(0); }
+      70%, 100% { transform: scaleX(1); }
+    }
+    .tdh-tail-bottom-mask { animation: tdh-tail-bottom-reveal 4.2s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tdh-tail-bottom-reveal {
+      0%, 59% { transform: scaleX(0); }
+      75%, 100% { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tdh-mark, .tdh-reveal-mask { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="tdh-clip-body" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-body-mask" x="25" y="114" width="764" height="68"/>
+    </clipPath>
+    <clipPath id="tdh-clip-roof" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-roof-mask" x="269" y="51" width="480" height="73"/>
+    </clipPath>
+    <clipPath id="tdh-clip-window" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-window-mask" x="334" y="92" width="70" height="34"/>
+    </clipPath>
+    <clipPath id="tdh-clip-front" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-front-mask" x="53" y="148" width="219" height="37"/>
+    </clipPath>
+    <clipPath id="tdh-clip-rear" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-rear-mask" x="664" y="148" width="168" height="37"/>
+    </clipPath>
+    <clipPath id="tdh-clip-tail-top" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-tail-top-mask" x="775" y="110" width="165" height="37"/>
+    </clipPath>
+    <clipPath id="tdh-clip-tail-bottom" clipPathUnits="userSpaceOnUse">
+      <rect class="tdh-reveal-mask tdh-tail-bottom-mask" x="839" y="147" width="89" height="48"/>
+    </clipPath>
+  </defs>
+  <g class="tdh-mark">
+    <path class="tdh-red" clip-path="url(#tdh-clip-body)" d="M26 179 C78 143 124 120 181 118 C234 113 290 132 336 137 C366 142 391 141 425 137 C516 127 604 114 666 115 C722 114 762 120 787 139 C741 132 700 130 639 132 C561 136 477 148 406 156 C358 161 324 154 286 146 C243 137 211 132 173 133 C127 134 76 157 26 179 Z"/>
+    <path class="tdh-charcoal" clip-path="url(#tdh-clip-roof)" d="M270 118 C344 83 421 52 500 52 C583 49 669 79 747 110 C682 106 634 106 580 114 C605 105 633 101 647 97 C588 73 537 63 494 65 C424 65 352 91 293 122 C284 122 276 120 270 118 Z"/>
+    <path class="tdh-charcoal" clip-path="url(#tdh-clip-window)" d="M335 124 C354 110 378 98 402 93 C384 103 372 114 362 124 Z"/>
+    <path class="tdh-charcoal" clip-path="url(#tdh-clip-front)" d="M54 182 C91 178 111 178 125 173 C145 163 165 149 185 149 C218 146 249 158 270 177 C242 163 218 159 194 160 C168 161 151 172 135 183 L54 183 Z"/>
+    <path class="tdh-charcoal" clip-path="url(#tdh-clip-rear)" d="M665 183 C691 160 715 149 740 149 C779 146 808 164 830 183 C799 169 773 160 740 161 C711 162 686 175 665 183 Z"/>
+    <path class="tdh-red" clip-path="url(#tdh-clip-tail-top)" d="M776 122 C826 125 884 119 938 111 L897 143 C850 150 810 147 776 122 Z"/>
+    <path class="tdh-red" clip-path="url(#tdh-clip-tail-bottom)" d="M840 150 L898 148 C911 163 921 181 926 193 C896 175 865 160 840 150 Z"/>
+  </g>
+</svg>

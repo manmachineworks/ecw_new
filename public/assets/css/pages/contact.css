@@ -1,0 +1,706 @@
+/* ==========================================================================
+   Contact Page UI/UX Refinements
+   Preserves Exppress Car Wash dark/yellow/ivory theme & layout while fixing
+   contrast, form control alignment, breadcrumb hierarchy, and visual polish.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page Header / Hero Refinements (scoped to Contact page)
+   -------------------------------------------------------------------------- */
+.contact-page-wrap .page-header__wrap {
+  position: relative;
+  background-color: #141414;
+}
+
+.contact-page-wrap .page-header__wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 72%, rgba(240, 203, 41, 0.14), transparent 46%),
+    linear-gradient(180deg, rgba(16, 16, 16, 0.72) 0%, rgba(18, 18, 18, 0.84) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-page-wrap .page-header__shape-1 {
+  width: 100%;
+  opacity: 0.28;
+  background-position: center center;
+  background-size: cover;
+  z-index: -1;
+}
+
+.contact-page-wrap .page-header__inner {
+  padding: 215px 0 112px;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-page-wrap .page-header__inner h1 {
+  font-size: clamp(36px, 4.5vw, 52px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.contact-page-wrap .page-header__inner p {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  max-width: 640px !important;
+  margin-bottom: 26px !important;
+}
+
+/* Fix mismatched breadcrumb font sizes (Home 24px vs Contact Us 12px) */
+.contact-page-wrap .thm-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+.contact-page-wrap .thm-breadcrumb li {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--crank-font);
+}
+
+.contact-page-wrap .thm-breadcrumb li a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.contact-page-wrap .thm-breadcrumb li a:hover {
+  color: var(--crank-base);
+}
+
+.contact-page-wrap .thm-breadcrumb li span {
+  font-size: 14px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.contact-page-wrap .thm-breadcrumb li[aria-current="page"] span {
+  color: var(--crank-base);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Contact Section & Info Cards
+   -------------------------------------------------------------------------- */
+.contact-page {
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f5 100%);
+  padding: 64px 0 80px !important;
+}
+
+.contact-info-card {
+  background: #fffdf7;
+  border: 1px solid #efe7cc !important;
+  border-radius: 20px !important;
+  padding: 32px 26px !important;
+  box-shadow: 0 10px 28px rgba(23, 23, 23, 0.045) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--crank-base) !important;
+  box-shadow: 0 18px 38px rgba(23, 23, 23, 0.09) !important;
+}
+
+.contact-info-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--crank-base);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 0 8px rgba(240, 203, 41, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-info-card:hover .contact-info-card__icon {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 10px rgba(240, 203, 41, 0.24);
+}
+
+.contact-info-card__title {
+  font-family: var(--crank-font-two);
+  font-size: 20px;
+  font-weight: 700;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+.contact-info-card__desc {
+  color: #5c6370;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  max-width: 280px;
+}
+
+.contact-info-card__action {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-info-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--crank-font-two);
+  font-size: 18px;
+  font-weight: 700;
+  color: #171717;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.contact-info-card__link:hover {
+  color: #9e7e00;
+}
+
+.contact-info-card__hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: #7c828f;
+}
+
+.contact-info-card__hours {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  background: #171717;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.contact-info-card__hours i {
+  color: var(--crank-base);
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Contact Form Card (Fixing Invisible Heading & Input Alignment)
+   -------------------------------------------------------------------------- */
+.contact-form-card {
+  background: #ffffff;
+  border: 1px solid #e7eaef !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 42px rgba(23, 23, 23, 0.06) !important;
+  padding: 40px 40px 38px !important;
+}
+
+.contact-form-card__header {
+  margin-bottom: 28px;
+}
+
+.contact-form-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(240, 203, 41, 0.18);
+  color: #7a6000;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.contact-form-card__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c49b00;
+}
+
+/* Override dark.css global white color on .section-title__title */
+.contact-form-card__title,
+.contact-form-card .section-title__title {
+  color: #171717 !important;
+  font-family: var(--crank-font-two);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.contact-form-card__subtitle {
+  color: #5c6370;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-form-card .form-label {
+  display: block;
+  color: #2b303a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.contact-form-card .required-star {
+  color: #c92a2a;
+  margin-left: 2px;
+}
+
+/* Uniform height & clean visual treatment across all inputs and select */
+.contact-form-card .form-control,
+.contact-form-card .form-select {
+  width: 100%;
+  height: 52px;
+  padding: 12px 16px;
+  font-family: var(--crank-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #171717;
+  background-color: #f8f9fb;
+  border: 1.5px solid #dde2e8;
+  border-radius: 12px !important;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form-card .form-select {
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.contact-form-card textarea.form-control {
+  height: auto;
+  min-height: 136px;
+  padding: 14px 16px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Fix style.css global ::placeholder { color: inherit } making placeholders look typed */
+.contact-form-card .form-control::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+.contact-form-card .form-control:hover,
+.contact-form-card .form-select:hover {
+  border-color: #c5ccd6;
+  background-color: #ffffff;
+}
+
+.contact-form-card .form-control:focus,
+.contact-form-card .form-select:focus {
+  color: #171717;
+  background-color: #ffffff;
+  border-color: #d9b114;
+  box-shadow: 0 0 0 4px rgba(240, 203, 41, 0.22);
+  outline: none;
+}
+
+.contact-form-card .form-control.is-invalid,
+.contact-form-card .form-select.is-invalid {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.contact-form-card .invalid-feedback {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.contact-form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-alert-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #edf9f1;
+  border: 1px solid #b7e4c7;
+  color: #1b5e38;
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+
+.contact-alert-success i {
+  font-size: 18px;
+  margin-top: 2px;
+  color: #21884d;
+  flex-shrink: 0;
+}
+
+.contact-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.contact-form-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #606773;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.contact-form-meta i {
+  color: #c49b00;
+  font-size: 14px;
+}
+
+/* High-contrast CTA button label on yellow surface (compatible with default.css) */
+.contact-page-wrap .ecw-btn.ecw-btn {
+  --ecw-btn-label: #171717;
+  min-height: 50px !important;
+  padding: 14px 30px !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em !important;
+  transition: color 250ms ease !important;
+}
+
+.contact-page-wrap .ecw-btn.ecw-btn:hover,
+.contact-page-wrap .ecw-btn.ecw-btn:focus-visible,
+.contact-page-wrap .ecw-btn.ecw-btn:active {
+  --ecw-btn-label: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. Right Column: Studio Image Showcase + Google Map Card
+   -------------------------------------------------------------------------- */
+.contact-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.contact-studio-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #e7eaef;
+  box-shadow: 0 14px 36px rgba(23, 23, 23, 0.08);
+  background: #171717;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.contact-studio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.contact-studio-card:hover img {
+  transform: scale(1.03);
+}
+
+.contact-studio-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 16, 16, 0.06) 28%, rgba(16, 16, 16, 0.86) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 22px;
+}
+
+.contact-studio-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  background: var(--crank-base);
+  color: #171717;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.contact-studio-card__title {
+  color: #ffffff;
+  font-family: var(--crank-font-two);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 4px;
+}
+
+.contact-studio-card__caption {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.contact-map-card {
+  background: #ffffff;
+  border: 1px solid #e7eaef !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 42px rgba(23, 23, 23, 0.06) !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 330px;
+}
+
+.contact-map-card__frame {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 270px;
+}
+
+.contact-map-card__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.contact-map-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #fffdf7;
+  border-top: 1px solid #efe7cc;
+}
+
+.contact-map-card__address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.contact-map-card__pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(240, 203, 41, 0.22);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.contact-map-card__address-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #171717;
+  line-height: 1.35;
+}
+
+.contact-map-card__address-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #606773;
+}
+
+.contact-map-card__directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-map-card__directions:hover {
+  background: var(--crank-base);
+  color: #171717 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CTA Banner Refinements (Image Overlay & Button Alignment)
+   -------------------------------------------------------------------------- */
+.contact-page-wrap .cta-one {
+  overflow: hidden;
+  padding: 88px 0;
+}
+
+.contact-page-wrap .cta-one::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 16, 16, 0.9) 0%, rgba(16, 16, 16, 0.72) 55%, rgba(16, 16, 16, 0.56) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-page-wrap .cta-one__bg {
+  opacity: 0.65;
+  z-index: -1;
+}
+
+.contact-page-wrap .cta-one__inner {
+  z-index: 2;
+  gap: 28px;
+  flex-direction: row;
+  text-align: left;
+  justify-content: space-between;
+}
+
+.contact-page-wrap .cta-one__title {
+  margin-bottom: 10px;
+}
+
+.contact-page-wrap .cta-one__left p {
+  color: rgba(255, 255, 255, 0.82) !important;
+  line-height: 1.65;
+}
+
+.contact-page-wrap .cta-one__secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-page-wrap .cta-one__secondary-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #171717;
+}
+
+/* --------------------------------------------------------------------------
+   6. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .contact-page-wrap .page-header__inner {
+    padding: 175px 0 88px;
+  }
+
+  .contact-form-card {
+    padding: 32px 26px !important;
+  }
+
+  .contact-map-card {
+    min-height: 360px;
+  }
+
+  .contact-page-wrap .cta-one__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-page-wrap .cta-one__left p {
+    margin-inline: auto;
+  }
+
+  .contact-page-wrap .cta-one__btn {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contact-page-wrap .page-header__inner {
+    padding: 150px 0 70px;
+  }
+
+  .contact-page {
+    padding: 44px 0 60px !important;
+  }
+
+  .contact-form-card {
+    padding: 24px 20px !important;
+  }
+
+  .contact-form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-page-wrap .contact-form-footer .ecw-btn.ecw-btn {
+    width: 100% !important;
+  }
+
+  .contact-map-card__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-map-card__directions {
+    width: 100%;
+    justify-content: center;
+  }
+}

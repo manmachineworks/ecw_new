@@ -1,0 +1,92 @@
+/* Homepage usability refinements. Hero, shared shell and motion stay in their owning files. */
+:is(.home-about, .home-process, .home-services, .ecw-care-section,
+    .ecw-locator-section, .home-why, .services-one, .ecw-franchise-section,
+    .home-corporate, .wptb-faq-one) :is(a, button, select, [role="button"], summary):focus-visible {
+  outline: 3px solid #806000;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+:is(.home-about, .home-process, .ecw-care-section, .ecw-locator-section,
+    .home-why, .ecw-franchise-section) p {
+  text-wrap: pretty;
+}
+
+.ecw-care-section .ecw-care-grid {
+  row-gap: 40px;
+  align-items: stretch;
+}
+
+.ecw-locator-section .ecw-locator-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Prevent inherited title heights from clipping wrapped benefit headings. */
+.services-one .section-title__title.home-owners-title {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  line-height: 1.2;
+}
+
+.services-one .services-one__text {
+  line-height: 1.7;
+}
+
+.wptb-faq-one .wptb-accordion1 .wptb-item-title > span {
+  text-transform: none;
+}
+
+.wptb-faq-one .wptb-accordion1 .wptb-item-title {
+  line-height: 1.6;
+}
+
+.wptb-faq-one .wptb-accordion1 .wptb-item-title:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--faq-yellow, #f4d221);
+  box-shadow: none;
+}
+
+.wptb-faq-one .wptb-appointment-form-one .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.wptb-faq-one .wptb-appointment-form-one .form-control {
+  min-height: 48px;
+}
+
+.wptb-faq-one .wptb-item--button > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 767px) {
+  /* A 16px input font also avoids automatic focus zoom in mobile Safari. */
+  .wptb-faq-one .wptb-appointment-form-one .form-control {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .home-about .hab-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-about .hab-actions .ecw-btn {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    white-space: normal;
+  }
+
+  .ecw-locator-section .ecw-locator-link {
+    min-height: 48px;
+    max-width: 100%;
+    white-space: normal;
+  }
+}

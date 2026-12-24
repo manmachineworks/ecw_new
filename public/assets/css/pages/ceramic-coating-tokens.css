@@ -1,0 +1,58 @@
+/* Hallmark · Exppress ceramic coating · theme: brand · tokens · v2.0.0 */
+:root {
+    /* Existing brand values, namespaced so the shared site is unaffected. */
+    --cc-yellow: var(--crank-base, #f0cb29);
+    --cc-ink: var(--crank-black, #171717);
+    --cc-paper: var(--crank-white, #ffffff);
+    --cc-muted: #60605a;
+    --cc-soft: #f6f6f2;
+    --cc-hero-paper: #f7f7f2;
+    --cc-well: #eeeeE8;
+    --cc-line: var(--crank-bdr-color, #e1e1e1);
+    --cc-dark-line: #44443d;
+    --cc-dark-card: #22221e;
+    --cc-on-dark-muted: #c6c6bc;
+    --cc-gold-ink: #68560e;
+    --cc-focus: #8a7000;
+    --cc-focus-dark: #f0cb29;
+    --cc-field: #fafaf7;
+    --cc-field-border: #85857b;
+    --cc-error: #a02222;
+    --cc-error-paper: #fff2f2;
+    --cc-selection: #fff4bb;
+    --cc-overlay: rgba(0, 0, 0, .84);
+    --cc-overlay-clear: rgba(0, 0, 0, 0);
+    --cc-button-pressed: #d9b51b;
+    --cc-font-body: var(--crank-font, "Poppins", sans-serif);
+    --cc-font-display: var(--crank-font-two, "Archivo", sans-serif);
+
+    --cc-space-1: 4px;
+    --cc-space-2: 8px;
+    --cc-space-3: 12px;
+    --cc-space-4: 16px;
+    --cc-space-5: 20px;
+    --cc-space-6: 24px;
+    --cc-space-7: 28px;
+    --cc-space-8: 32px;
+    --cc-space-10: 40px;
+    --cc-space-12: 48px;
+    --cc-space-14: 56px;
+    --cc-space-16: 64px;
+    --cc-space-20: 80px;
+    --cc-space-22: 88px;
+    --cc-space-24: 96px;
+    --cc-space-30: 120px;
+    --cc-space-36: 144px;
+    --cc-radius-card: 10px;
+    --cc-radius-field: 6px;
+    --cc-radius-feature: 32px;
+    --cc-measure: 1200px;
+    --cc-prose: 65ch;
+    --cc-columns: 64px;
+    --cc-text-small: 13px;
+    --cc-text-label: 14px;
+    --cc-text-body: 16px;
+    --cc-text-lead: 18px;
+    --cc-text-title: 22px;
+    --cc-duration: 140ms;
+}
